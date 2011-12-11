@@ -1,5 +1,4 @@
 
-
 I've added an implementation of Wilkinson-style dot plots with `geom_dotplot`.
 
 The parameters are:
@@ -121,7 +120,6 @@ To bin along the y axis, you need to set `binaxis="y"` and `binstataxis="y"`. I'
 dp1y <- ggplot(dat, aes(x=0, y=y)) + geom_rug() + scale_y_continuous(breaks=seq(-4,4,.4))
 
 dp1y +  geom_dotplot(binwidth=.4, binaxis="y", binstataxis="y", stackdir="center")
-# Notice that 'binaxis' and 'binstataxis' need to be set.
 ```
 ![](dotplot/dotplot-y-center.png)
 
@@ -145,7 +143,7 @@ dat2 <- data.frame(x=LETTERS[1:3], y=round(rnorm(90),2), g=LETTERS[1:2])
 # Plot with groups on x axis
 dp2 <- ggplot(dat2, aes(x=x, y=y)) + scale_y_continuous(breaks=seq(-4,4,.4))
 
-dp2 + geom_dotplot(binwidth=.25, binaxis="y", binstataxis="y", stackdir="center")
+dp2 + geom_dotplot(binwidth=.25, binaxis="y", binstataxis="y", stackdir="centerwhole")
 
 ```
 ![](dotplot/dotplot-y-groupx.png)
