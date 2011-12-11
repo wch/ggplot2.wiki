@@ -1,6 +1,5 @@
 
 
-
 I've added an implementation of Wilkinson-style dot plots with `geom_dotplot`.
 
 The parameters are:
@@ -102,8 +101,8 @@ dp1 + geom_dotplot(binwidth=.4, stackdir="center")
 ```
 # stack centerwhole - add one dot up, then one down, then one up, etc.
 dp1 + geom_dotplot(binwidth=.4, stackdir="centerwhole")
-![](dotplot/dotplot-stackcenterwhole.png)
 ```
+![](dotplot/dotplot-stackcenterwhole.png)
 
 ```R
 # stack centerwholedown - reverse of centerwhole
