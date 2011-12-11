@@ -176,7 +176,7 @@ ggplot(dat2, aes(x="foo", y=y, fill=x)) + scale_y_continuous(breaks=seq(-4,4,.4)
   geom_dotplot(binwidth=.25, alpha=.4, position="dodge",
                binaxis="y", binstataxis="y", stackdir="center")
 ```
-![](dotplot/dotplot-y-groupx-dodge.png)
+![](dotplot/dotplot-y-groupdodge.png)
 
 
 ```R
@@ -188,4 +188,4 @@ ggplot(dat2, aes(x=x, y=y, fill=g)) + scale_y_continuous(breaks=seq(-4,4,.4)) +
 # the clusters are too close together, but if you just make the window wider, the clusters
 # will move apart (within each cluster the dots will stay together).
 ```
-![](dotplot/dotplot-y-dodgex.png)
+![](dotplot/dotplot-groupx-groupdodge.png)
