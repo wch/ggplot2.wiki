@@ -75,6 +75,8 @@ ggplot(dat, aes(x="foo", fill=x, y=y)) + geom_violin() +
 
 ```R
 # Median (black) and mean (red) points
-ggplot(dat, aes(x=x, y=y)) + geom_violin() + stat_summary(fun.y=median, geom="point", fill="black", shape=21, size=5) + stat_summary(fun.y=mean, geom="point", fill="red", shape=23, size=3)
+ggplot(dat, aes(x=x, y=y)) + geom_violin() +
+  stat_summary(fun.y=median, geom="point", fill="black", shape=21, size=5) + 
+  stat_summary(fun.y=mean, geom="point", fill="red", shape=23, size=3)
 ```
 ![](violin/violin-median-mean.png)
