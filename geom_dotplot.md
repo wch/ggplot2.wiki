@@ -1,4 +1,3 @@
-
 I've added an implementation of Wilkinson-style dot plots with `geom_dotplot`.
 
 The parameters are:
@@ -135,7 +134,7 @@ dp1y +  geom_dotplot(binwidth=.4, binaxis="y", binstataxis="y", stackdir="center
 
 ```R
 # New data with x and g as factors
-dat2 <- data.frame(x=LETTERS[1:3], y=round(rnorm(90),2), g=LETTERS[1:2])
+dat2 <- data.frame(x=LETTERS[1:3], y=rnorm(90), g=LETTERS[1:2])
 ```
 
 
