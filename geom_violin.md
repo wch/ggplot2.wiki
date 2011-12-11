@@ -1,6 +1,12 @@
 I've added a new geom for violin plots. Here are some examples.
 
 ```R
+# Generate some data
+set.seed(111)
+dat <- data.frame(x=LETTERS[1:3], y=round(rnorm(90),2))
+```
+
+```R
 # Basic
 ggplot(dat, aes(x=x, y=y)) + geom_violin()
 ```
