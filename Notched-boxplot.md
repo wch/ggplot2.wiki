@@ -1,6 +1,7 @@
 I've added an option for notches to `geom_boxplot`. There are two new parameters for geom_boxplot:
-- `notch`: `TRUE` / `FALSE`
-- `notchwidth`: the relative width of the notch to the overall width (default .5)
+
+* `notch`: `TRUE` / `FALSE`
+* `notchwidth`: the relative width of the notch to the overall width (default .5)
 
 Some examples:
 
