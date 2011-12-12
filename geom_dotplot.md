@@ -6,7 +6,7 @@ The parameters are:
 * `binmethod`: `dotdensity` (default), which uses the dot-density algorithm from Wilkinson (1999), or `histodot`, which uses fixed-width bins, just like a regular histogram.
 * `stackratio`: vertical spacing between dots, relative to the dot diameter (default 1).
 * `dotsize`: diameter of each dot, relative to the maximum bin width (for `dotdensity`) or the bin width (for `histodot`).
-* `binaxis` and `binstataxis`: Which axis to bin along (default `"x"`). At this point if you want to use `"y"`, you need to set both of these parameters.
+* `binaxis` Which axis to bin along. `"x"` (default) or `"y"`.
 * `stackdir`: The way to stack the dots. `"up"`, `"down"`, `"center"`, `"centerwhole"`, or `"centerwholedown"`. See below for examples.
 * It also supports `alpha`, `colour`, and `fill`.
 
@@ -14,8 +14,6 @@ The parameters are:
 There are a few weird things about it at this point:
 
 * If stacking along the y axis (binning along x), the y range is set to a total of 1. The dots are stacked visually, which may or may not align with the y tick marks. (To see how this works, try resizing the window vertically -- the dots stay visually stacked but the y scaling changes.) If stacking along the x axis, something similar happens.
-* To bin along the y axis, you need to set `binaxis="y"` and `binstataxis="y"`. I'm still trying to figure out how to collapse these into one parameter.
-
 
 Other remaining issues:
 
@@ -115,20 +113,20 @@ dp1 + geom_dotplot(binwidth=.4, stackdir="centerwholedown")
 
 ## Bin along y axis
 
-To bin along the y axis, you need to set `binaxis="y"` and `binstataxis="y"`. I'm trying to figure out how to collapse these into one parameter.
+To bin along the y axis, you need to set `binaxis="y"`.
 
 ```R
 # Y direction
 dp1y <- ggplot(dat, aes(x=0, y=y)) + geom_rug() + scale_y_continuous(breaks=seq(-4,4,.4))
 
-dp1y +  geom_dotplot(binwidth=.4, binaxis="y", binstataxis="y", stackdir="center")
+dp1y +  geom_dotplot(binwidth=.4, binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-center.png)
 
 
 ```R
 # Y direction, stack centerwhole
-dp1y +  geom_dotplot(binwidth=.4, binaxis="y", binstataxis="y", stackdir="centerwhole")
+dp1y +  geom_dotplot(binwidth=.4, binaxis="y", stackdir="centerwhole")
 ```
 ![](dotplot/dotplot-y-centerwhole.png)
 
@@ -145,7 +143,7 @@ dat2 <- data.frame(x=LETTERS[1:3], y=rnorm(90), g=LETTERS[1:2])
 # Plot with groups on x axis
 dp2 <- ggplot(dat2, aes(x=x, y=y)) + scale_y_continuous(breaks=seq(-4,4,.4))
 
-dp2 + geom_dotplot(binwidth=.25, binaxis="y", binstataxis="y", stackdir="centerwhole")
+dp2 + geom_dotplot(binwidth=.25, binaxis="y", stackdir="centerwhole")
 
 ```
 ![](dotplot/dotplot-y-groupx.png)
@@ -154,8 +152,7 @@ dp2 + geom_dotplot(binwidth=.25, binaxis="y", binstataxis="y", stackdir="centerw
 ```R
 # Groups on x axis with violins (also smaller bin size)
 dp2 + geom_violin() + 
-  geom_dotplot(binwidth=.15, position="dodge",
-               binaxis="y", binstataxis="y", stackdir="center")
+  geom_dotplot(binwidth=.15, position="dodge", binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupx-violin.png)
 
@@ -164,16 +161,14 @@ dp2 + geom_violin() +
 # With boxplots and violins, but violin width scaled relative to each other
 dp2 + geom_violin(fullwidth=FALSE) + 
   geom_boxplot(position="dodge", width=.2, outlier.size=0) +
-  geom_dotplot(alpha=.3, binwidth=.15, position="dodge",
-               binaxis="y", binstataxis="y", stackdir="center")
+  geom_dotplot(alpha=.3, binwidth=.15, position="dodge", binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupx-violin-boxplot.png)
 
 ```R
 # Dodging, mapping "x" to fill instead of x
 ggplot(dat2, aes(x="foo", y=y, fill=x)) + scale_y_continuous(breaks=seq(-4,4,.4)) +
-  geom_dotplot(binwidth=.25, alpha=.4, position="dodge",
-               binaxis="y", binstataxis="y", stackdir="center")
+  geom_dotplot(binwidth=.25, alpha=.4, position="dodge", binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupdodge.png)
 
@@ -181,8 +176,7 @@ ggplot(dat2, aes(x="foo", y=y, fill=x)) + scale_y_continuous(breaks=seq(-4,4,.4)
 ```R
 # grouping on x and g, dodging
 ggplot(dat2, aes(x=x, y=y, fill=g)) + scale_y_continuous(breaks=seq(-4,4,.4)) +
-  geom_dotplot(binwidth=.2, alpha=.2, position="dodge",
-               binaxis="y", binstataxis="y", stackdir="center")
+  geom_dotplot(binwidth=.2, alpha=.2, position="dodge", binaxis="y", stackdir="center")
 # These clusters don't have an "real" x width, so dodging is a bit weird. In this case
 # the clusters are too close together, but if you just make the window wider, the clusters
 # will move apart (within each cluster the dots will stay together).
