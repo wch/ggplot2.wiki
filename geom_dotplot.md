@@ -22,6 +22,9 @@ Other remaining issues:
 * Should it be called something other than "dotplot", to distinguish it from Cleveland dot plots?
 * Coord transforms don't work. At this point I don't know if they even make sense conceptually for these objects.
 * With dot-density binning, dot stacks can overlap with each other, by up to 50% of the dot width. I think this is a consequence of the binning algorithm. Wilkinson also mentions a smoothing algorithm, but I haven't implemented this yet.
+* Can/should the y axis be changed from "count" to something else?
+* For grouped data that's stacked along y, it should be able to stack by group. pos_stack() won't work, though, so this may require some workaround. (Thanks to Dennis Murphy for pointing this out.)
+* Add option to stat_bindot for dotdensity binning across all groups -- when binning with multiple groups, it can be useful for them to have bin positions determined together, especially for stacking.
 
 
 # Examples
