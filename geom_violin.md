@@ -71,7 +71,7 @@ ggplot(dat, aes(x="foo", y=y, fill=x)) + geom_violin()
 # Scale width proportionally and dodge
 ggplot(dat, aes(x="foo", y=y, fill=x)) + geom_violin(scalearea=TRUE)
 ```
-![](violin/violin-dodge-nofullwidth.png)
+![](violin/violin-dodge-scalearea.png)
 
 ```R
 # With box plot
