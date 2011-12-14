@@ -4,7 +4,7 @@ I've added a new geom for violin plots. Here are some examples.
 # Generate some data
 set.seed(111)
 dat <- data.frame(x=LETTERS[1:3], y=rnorm(90))
-# Get rid of half the C entries
+# Get rid of half the C entries (to illustrate scaling to sample size)
 dat <- dat[ dat$x!="C" | c(T,F), ]
 ```
 
@@ -27,21 +27,21 @@ ggplot(dat, aes(x=x, y=y)) + geom_violin(width=.5) + geom_point(shape=21)
 ![](violin/violin-points.png)
 
 ```R
-# Scale areas, with dotplot
+# Scale areas equal, with dotplot
 ggplot(dat, aes(x=x, y=y)) + geom_violin(scalearea=TRUE) +
   geom_dotplot(binwidth=.2, binaxis="y", binstataxis="y", stackdir="center")
 ```
 ![](violin/violin-dotplot-scalearea.png)
 
 ```R
-# Scale max width proportional to sample size, with dotplot
+# Scale max width proportional to sample size
 ggplot(dat, aes(x=x, y=y)) + geom_violin(scalecount=TRUE) +
   geom_dotplot(binwidth=.2, binaxis="y", binstataxis="y", stackdir="center")
 ```
 ![](violin/violin-dotplot-scalecount.png)
 
 ```R
-# Scale areas proportional to sample size, with dotplot
+# Scale areas proportional to sample size
 ggplot(dat, aes(x=x, y=y)) + geom_violin(scalearea=TRUE, scalecount=TRUE) +
   geom_dotplot(binwidth=.2, binaxis="y", binstataxis="y", stackdir="center")
 ```
