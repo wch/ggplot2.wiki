@@ -75,7 +75,7 @@ ggplot(dat, aes(x="foo", y=y, fill=x)) + geom_violin(scalearea=TRUE)
 
 ```R
 # With box plot
-ggplot(dat, aes(x=x, y=y)) + geom_violin(width=.5) + 
+ggplot(dat, aes(x=x, y=y)) + geom_violin(scalearea=TRUE) + 
   geom_boxplot(width=.1, outlier.size=0, fill="grey50") +
   stat_summary(fun.y=median, geom="point", fill="white", shape=21, size=4)
 ```
