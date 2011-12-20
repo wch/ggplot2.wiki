@@ -28,7 +28,7 @@ ggplot(dat, aes(x=x, y=y)) + geom_violin() +
 ![](violin/violin-dotplot.png)
 
 ```R
-# Scale max width proportional to sample size
+# Scale area proportional to sample size
 ggplot(dat, aes(x=x, y=y)) + geom_violin(scale="count") +
   geom_dotplot(binwidth=.2, binaxis="y", binstataxis="y", stackdir="center")
 ```
