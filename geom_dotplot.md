@@ -9,6 +9,7 @@ The parameters are:
 * `binaxis` Which axis to bin along. `"x"` (default) or `"y"`.
 * `stackdir`: The way to stack the dots. `"up"`, `"down"`, `"center"`, `"centerwhole"`, or `"centerwholedown"`. See below for examples.
 * It also supports `alpha`, `colour`, and `fill`.
+* `binpositions`: This is used for dot-density binning. `bygroup` (default) tells is to find bin positions for each group. `all` tells it to find bin positions across all groups. This is used for aligning dot stacks across groups.
 
 
 There are a few weird things about it at this point:
@@ -18,11 +19,10 @@ There are a few weird things about it at this point:
 Other remaining issues:
 
 * Should it be called something other than "dotplot", to distinguish it from Cleveland dot plots?
-* Coord transforms don't work. At this point I don't know if they even make sense conceptually for these objects.
-* With dot-density binning, dot stacks can overlap with each other, by up to 50% of the dot width. I think this is a consequence of the binning algorithm. Wilkinson also mentions a smoothing algorithm, but I haven't implemented this yet.
+* Coord transforms (other than `coord_flip`) don't work. At this point I don't know if they even make sense conceptually for these objects.
+* With dot-density binning, it is possible for dot stacks to overlap with each other, by up to 50% of the dot width. This is a consequence of the binning algorithm. Wilkinson also mentions a smoothing algorithm, but I haven't implemented this yet.
 * Can/should the y axis be changed from "count" to something else?
 * For grouped data that's stacked along y, it should be able to stack by group. pos_stack() won't work, though, so this may require some workaround. (Thanks to Dennis Murphy for pointing this out.)
-* Add option to stat_bindot for dotdensity binning across all groups -- when binning with multiple groups, it can be useful for them to have bin positions determined together, especially for stacking.
 
 
 # Examples
@@ -102,13 +102,6 @@ dp1 + geom_dotplot(binwidth=.4, stackdir="center")
 dp1 + geom_dotplot(binwidth=.4, stackdir="centerwhole")
 ```
 ![](dotplot/dotplot-stackcenterwhole.png)
-
-```R
-# stack centerwholedown - reverse of centerwhole
-dp1 + geom_dotplot(binwidth=.4, stackdir="centerwholedown")
-```
-![](dotplot/dotplot-stackcenterwholedown.png)
-
 
 
 ## Bin along y axis
