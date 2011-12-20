@@ -6,6 +6,8 @@ library(devtools)
 dev_mode()
 install_github("ggplot2", "wch", "experimental")
 ```
+To install Hadley's master branch instead, use `install_github("ggplot2", "hadley", "master")`.
+
 
 In each R session where you want to use this version, run:
 
