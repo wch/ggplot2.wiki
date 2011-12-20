@@ -48,7 +48,7 @@ boxplot(mpg ~ cyl, mtcars, notch=TRUE)
 ```
 ![](notched-boxplot/notch-base.png)
 
-(You may have noticed that the outliers are different between geom_boxplot and the base boxplot. This is a [[known issue|https://github.com/hadley/ggplot2/issues/281]] with geom_boxplot.)
+(You may have noticed that the outliers are different between `geom_boxplot` and the base `boxplot`. This is because `geom_boxplot` uses the 25% and 75% quantiles to calculate hinge positions, while `boxplot` does something slightly different, depending on the exact number of observations. See `?boxplot.stats` for more information.)
 
 
 The notch option also supports weighted boxplots. Normally the notch size is:
