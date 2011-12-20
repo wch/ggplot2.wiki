@@ -35,7 +35,7 @@ ggplot(dat, aes(x=x, y=y)) + geom_violin(scale="count") +
 ![](violin/violin-dotplot-scalecount.png)
 
 ```R
-# Narrower with tails and points
+# With tails and points
 ggplot(dat, aes(x=x, y=y)) + geom_violin(trim=FALSE) + geom_point(shape=21)
 ```
 ![](violin/violin-tails.png)
