@@ -151,12 +151,24 @@ dp2 + geom_violin() +
 
 
 ```R
-# With boxplots and violins, but violin width scaled relative to each other
-dp2 + geom_violin(fullwidth=FALSE) + 
-  geom_boxplot(position="dodge", width=.2, outlier.size=0) +
+# With boxplots and violins
+dp2 + geom_violin() + 
+  geom_boxplot(width=.2, outlier.colour=NA) +
   geom_dotplot(alpha=.3, binwidth=.15, position="dodge", binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupx-violin-boxplot.png)
+
+
+```R
+# Above corresponding box plots
+# This uses a little hack to move the dots above the boxplots
+dp2 + geom_boxplot(width=.4) +
+  geom_dotplot(aes(x=as.numeric(x)+.2, group=x),
+               binwidth=.15, position="dodge", binaxis="y", stackdir="up") +
+  coord_flip()
+```
+![](dotplot/dotplot-above-boxplot.png)
+
 
 ```R
 # Dodging, mapping "x" to fill instead of x
