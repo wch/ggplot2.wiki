@@ -1,3 +1,5 @@
+# Developing ggplot2 with github
+
 # Basic setup
 
 * [Set up an account](https://github.com/) on GitHub and set up ssh keys as described in their instructions.
@@ -156,12 +158,12 @@ This can help you avoid stupid mistakes. If you're running the bash shell you ca
 
 * Download [this script](https://github.com/git/git/blob/master/contrib/completion/git-completion.bash) and save it somewhere like `~/git-completion.bash` or `~/bin/git-completion.bash`.
 
-* In your `.bashrc`, add the following:
+* In your `.bashrc`, add the following (note there's an extra space between the `\` and `[` below, which you must remove. This is because of a weird problem with escape characters on this wiki):
 
-```
+```bash
 gitmode() {
     source $HOME/bin/git-completion.bash
-    PS1="\[\e]2;\u@\h: \w\a\]\u@\h:\W\$(__git_ps1)\\$ "
+    PS1="\ [\e]2;\u@\h: \w\a\\]\u@\h:\W\$(__git_ps1)\\$ "
 }
 ```
 
