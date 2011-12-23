@@ -1,4 +1,3 @@
-
 # Basic setup
 
 * [Set up an account](https://github.com/) on GitHub and set up ssh keys as described in their instructions.
@@ -99,6 +98,7 @@ Linux:
 
 
 Windows:
+
 *  ??
 
 
