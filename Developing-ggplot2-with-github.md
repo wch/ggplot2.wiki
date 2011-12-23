@@ -19,7 +19,7 @@ git remote add hadley git://github.com/hadley/ggplot2.git
 git fetch hadley
 ```
 
-Now on your local machine you have two repositories: `origin`, which is your personal ggplot2 repo at GitHub, and `hadley` which is Hadley's. You'll be able to push changes to your own repository, but not to his.
+Now on your local machine you have two remote repositories: `origin` (the default), which is your personal ggplot2 repo at GitHub, and `hadley` which is Hadley's. You'll be able to push changes to your own repository only.
 
 
 
