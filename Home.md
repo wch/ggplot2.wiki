@@ -1,6 +1,5 @@
 # ggplot2 modifications
 
-* [[Developing ggplot2 with github]]
 * [[Notched boxplot]]
 * [[geom_violin]]: Violin plot
 * [[geom_dotplot]]: Dot plots
