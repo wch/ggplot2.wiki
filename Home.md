@@ -1,5 +1,4 @@
-# ggplot2 modifications
-
+# Miscellaneous ggplot2 stuff
 * [[Notched boxplot]]
 * [[geom_violin]]: Violin plot
 * [[geom_dotplot]]: Dot plots
