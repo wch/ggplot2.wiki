@@ -85,7 +85,7 @@ git diff 655990 655990^
 
 ### Example test script
 
-This is the test script ([download](https://raw.github.com/gist/1715140/581635603ef4c30d8848ceceefa70bbba62746f6/mytest.r)) To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory:
+This is the test script ([download](https://raw.github.com/gist/1715140/581635603ef4c30d8848ceceefa70bbba62746f6/mytest.r)). To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory:
 
 ```R
 #!/usr/bin/Rscript
