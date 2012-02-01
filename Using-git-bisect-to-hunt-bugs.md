@@ -49,6 +49,7 @@ You can look at the git commit tree and see which commits are marked good and ba
 ```bash
 git bisect visualize &
 ```
+As the bisect progresses, you will need to refresh the window by pressing F5.
 
 Or if you have another git visualization tool, it should also be able to show which commits are marked good and bad.
 
