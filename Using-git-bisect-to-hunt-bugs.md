@@ -1,4 +1,3 @@
-
 Suppose you're running the latest version of ggplot2 and it's doing something wrong, but you know it worked with the previous release version, 0.8.9. To help find the commit that introduced the bug, you can use git bisect.
 
 Here's a rough explanation of how it works. In between version 0.8.9 and the current development version, there have been hundreds of commits, each making a small change to the source code of ggplot2. Bugs are (usually) traceable to a single commit: before that commit, it works, and after that commit, it doesn't. Knowing which commit introduced the bug helps to fix it, since it greatly reduces the search space -- if the commit changed 10 lines of code, you know that the bug has something to do with those 10 lines.
@@ -60,7 +59,7 @@ It is possible to have git bisect automatically run tests with `git bisect run`,
 
 Here's an example. There was a bug where setting `breaks=NA` in `scale_x_continuous` caused ggplot to throw an error. At the time that this bug was found, commit `bb3ee4` was the head of the master branch, and it contained the bug. Additionally, I knew that the 0.8.9 release did _not_ have the bug.
 
-We'll set up the bisect with the known bad (`bb3ee4`) and good (release 0.8.9) commits. We also should have created the mytest.r script before running this (see below for the script).
+We'll set up the bisect with the known bad (`bb3ee4`) and good (release 0.8.9) commits. (Typically, the known bad commit is just `master`, but for this example we specify a specific commit.) We also should have created the mytest.r script before running this (see below for the script).
 
 ```bash
 git bisect reset
