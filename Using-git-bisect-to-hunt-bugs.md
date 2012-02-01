@@ -63,12 +63,13 @@ Here's an example. There was a bug where setting `breaks=NA` in `scale_x_continu
 * If the test throws an error: BAD
 * Otherwise: GOOD 
 
-At the time that this bug was found, commit `bb3ee4` was the head of the master branch, and it contained the bug. Additionally, I knew that the 0.8.9 release did _not_ have the bug.
+At the time that this bug was found, commit `bb3ee4` was the head of the master branch, and it contained the bug. Additionally, it was known that the 0.8.9 release did _not_ have the bug.
 
 We'll set up the bisect with the known bad (`bb3ee4`) and good (release 0.8.9) commits. (Typically, the known bad commit is just `master`, but for this example we specify a specific commit.) We also should have created the mytest.r script before running this (see below for the script).
 
 ```bash
 git bisect reset
+# Normally use 'master' instead of 'bb3ee4'
 git bisect start bb3ee4 remotes/origin/ggplot-0.8.9
 
 # Make sure script is executable
@@ -91,7 +92,13 @@ git diff 655990 655990^
 
 ### Example test script
 
-This is the test script ([download](https://raw.github.com/gist/1715140/9e0744a5e88701ed437c3603e6d7561e29987c4b/mytest.r)). To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory:
+This is the test script ([download](https://raw.github.com/gist/1715140/9e0744a5e88701ed437c3603e6d7561e29987c4b/mytest.r)). To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory.
+
+Sometimes loading the library with `load('.')` threw an error. Since these cases couldn't be properly tested, the script marked these commits as SKIP. So the full set of criteria are:
+
+* If loading library throws error: SKIP
+* If the test throws an error: BAD
+* Otherwise: GOOD 
 
 ```R
 #!/usr/bin/Rscript
@@ -182,20 +189,20 @@ tryCatch({
 markCommitInteractive()
 ```
 
-In some commits, there is an error simply loading ggplot2: running `load_all('.')` results in an error. Since these commits can't be tests, we tell it to _skip_ them.
-
 ### Customizing a test script
 
 The test script above can be used as a template for any other tests for ggplot2. You simply need to change the second `tryCatch()` block, which runs the test. (You should leave first `tryCatch()` block unchanged.)
 
 In the example above, these are the criteria:
 
+* If loading library throws error: SKIP
 * If the test throws an error: BAD
 * Otherwise: GOOD
 
 
-Your criteria may be different, and may require visual inspection. For example, there was another bug where the legend included `NA`'s. This couldn't be fully automatically tested, but you could use a script to set up a visual-inspection test, where your eyeballs and brain are the test algorithm for deciding whether a commit is good or bad:
+Your criteria may be different, and may require visual inspection. For example, there was another bug where the legend included `NA`'s. This couldn't be fully automatically tested, but you could use a script to set up a visual-inspection test, where your eyeballs and brain are part of the algorithm for deciding whether a commit is good or bad:
 
+* If loading library throws error: SKIP
 * If the test throws an error: SKIP
 * Otherwise, visually inspect.
     * If you see an NA in the legend, report BAD
