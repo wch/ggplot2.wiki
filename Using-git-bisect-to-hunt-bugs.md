@@ -86,7 +86,7 @@ git diff 655990 655990^
 
 ### Example test script
 
-This is the test script ([download](https://raw.github.com/gist/1715140/581635603ef4c30d8848ceceefa70bbba62746f6/mytest.r)). To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory:
+This is the test script ([download](https://raw.github.com/gist/1715140/9e0744a5e88701ed437c3603e6d7561e29987c4b/mytest.r)). To run the example above, it should be saved in a file called `mytest.r`, in your ggplot2 directory:
 
 ```R
 #!/usr/bin/Rscript
@@ -107,6 +107,23 @@ markCommitBad <- function() {
 markCommitSkip <- function() {
     cat("Returning code: skip (125)\n\n")
     quit(status = 125)
+}
+
+markCommitInteractive <- function () {
+  while (1) {
+    cat("Mark this commit [g]ood, [b]ad, or [s]kip? ") 
+    response <- scan("stdin", what = character(), n = 1, quiet = TRUE) 
+    
+    if (identical(tolower(response), "g")) {
+      markCommitGood()
+    } else if (identical(tolower(response), "b")) {
+      markCommitBad()
+    } else if (identical(tolower(response), "s")) {
+      markCommitSkip()
+    } else {
+      cat(sprintf("Unknown response: '%s'\n", response))
+    }
+  }
 }
 
 
@@ -157,16 +174,7 @@ tryCatch({
 # =========================================
 # If automatic report didn't happen, get interactive response
 # =========================================
-while (1) {
-  cat("Mark this commit [g]ood, [b]ad, or [s]kip? ") 
-  response <- scan("stdin", what=character(), n=1, quiet=TRUE) 
-
-  if (identical(tolower(response), "g"))       markCommitGood()
-  else if (identical(tolower(response), "b"))  markCommitBad()
-  else if (identical(tolower(response), "s"))  markCommitSkip()
-  else      cat(paste("Unknown response: '", response, "'\n"))
-}
-
+markCommitInteractive()
 ```
 
 In some commits, there is an error simply loading ggplot2: running `load_all('.')` results in an error. Since these commits can't be tests, we tell it to _skip_ them.
