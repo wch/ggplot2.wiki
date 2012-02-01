@@ -58,7 +58,12 @@ Or if you have another git visualization tool, it should also be able to show wh
 
 It is possible to have git bisect automatically run tests with `git bisect run`, if you have a testing script for it.
 
-Here's an example. There was a bug where setting `breaks=NA` in `scale_x_continuous` caused ggplot to throw an error. At the time that this bug was found, commit `bb3ee4` was the head of the master branch, and it contained the bug. Additionally, I knew that the 0.8.9 release did _not_ have the bug.
+Here's an example. There was a bug where setting `breaks=NA` in `scale_x_continuous` caused ggplot to throw an error. In other words, these were the test criteria:
+
+* If the test throws an error: BAD
+* Otherwise: GOOD 
+
+At the time that this bug was found, commit `bb3ee4` was the head of the master branch, and it contained the bug. Additionally, I knew that the 0.8.9 release did _not_ have the bug.
 
 We'll set up the bisect with the known bad (`bb3ee4`) and good (release 0.8.9) commits. (Typically, the known bad commit is just `master`, but for this example we specify a specific commit.) We also should have created the mytest.r script before running this (see below for the script).
 
