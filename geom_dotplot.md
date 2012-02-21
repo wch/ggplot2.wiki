@@ -3,7 +3,7 @@ I've added an implementation of Wilkinson-style dot plots with `geom_dotplot`.
 The parameters are:
 
 * `binwidth`: width of the bins.
-* `binmethod`: `dotdensity` (default), which uses the dot-density algorithm from Wilkinson (1999), or `histodot`, which uses fixed-width bins, just like a regular histogram.
+* `method`: `dotdensity` (default), which uses the dot-density algorithm from Wilkinson (1999), or `histodot`, which uses fixed-width bins, just like a regular histogram.
 * `stackratio`: vertical spacing between dots, relative to the dot diameter (default 1).
 * `dotsize`: diameter of each dot, relative to the maximum bin width (for `dotdensity`) or the bin width (for `histodot`).
 * `binaxis` Which axis to bin along. `"x"` (default) or `"y"`.
@@ -57,7 +57,7 @@ dp1 + geom_dotplot(binwidth=.4)
 # This uses the algorithm from stat_bin: with fixed-width intervals. However, I
 # couldn't directly use stat_bin because I needed to generalize the binning to work
 # along x and y.
-dp1 + geom_dotplot(binwidth=.4, binmethod="histodot")
+dp1 + geom_dotplot(binwidth=.4, method="histodot")
 ```
 ![](dotplot/dotplot-histodot.png)
 
