@@ -7,22 +7,21 @@ The parameters are:
 * `stackratio`: vertical spacing between dots, relative to the dot diameter (default 1).
 * `dotsize`: diameter of each dot, relative to the maximum bin width (for `dotdensity`) or the bin width (for `histodot`).
 * `binaxis` Which axis to bin along. `"x"` (default) or `"y"`.
-* `stackdir`: The way to stack the dots. `"up"`, `"down"`, `"center"`, `"centerwhole"`, or `"centerwholedown"`. See below for examples.
+* `stackdir`: The way to stack the dots. `"up"`, `"down"`, `"center"`, or `"centerwhole"`. See below for examples.
 * It also supports `alpha`, `colour`, and `fill`.
 * `binpositions`: This is used for dot-density binning. `bygroup` (default) tells is to find bin positions for each group. `all` tells it to find bin positions across all groups. This is used for aligning dot stacks across groups.
+* `stackgroups`: should dots be stacked across groups?  This has the effect that ‘position = "stack"’ should have, but can't (because this geom has some odd properties).
 
+There are some weird things about it at this point:
 
-There are a few weird things about it at this point:
+* If stacking along the y axis (binning along x), the y axis label is "count" and the y axis has a total range of 1, but these are meaningless. You can hide them with `scale_y_continuous(name = "", breaks = NA)`.
 
-* If stacking along the y axis (binning along x), the y range is set to a total of 1. The dots are stacked visually, which may or may not align with the y tick marks. (To see how this works, try resizing the window vertically -- the dots stay visually stacked but the y scaling changes.) If stacking along the x axis, something similar happens.
+This happens becuase the dots are stacked visually, which may or may not align with the y tick marks. Unfortunately, it's not possible with ggplot2 to align the circles to a a y scale. (To see how this works, try resizing the window vertically -- the dots stay visually stacked but the y scaling changes.)
 
-Other remaining issues:
+Other notes:
 
-* Should it be called something other than "dotplot", to distinguish it from Cleveland dot plots?
 * Coord transforms (other than `coord_flip`) don't work. At this point I don't know if they even make sense conceptually for these objects.
 * With dot-density binning, it is possible for dot stacks to overlap with each other, by up to 50% of the dot width. This is a consequence of the binning algorithm. Wilkinson also mentions a smoothing algorithm, but I haven't implemented this yet.
-* Can/should the y axis be changed from "count" to something else?
-* For grouped data that's stacked along y, it should be able to stack by group. pos_stack() won't work, though, so this may require some workaround. (Thanks to Dennis Murphy for pointing this out.)
 
 
 # Examples
@@ -187,3 +186,21 @@ ggplot(dat2, aes(x=x, y=y, fill=g)) + scale_y_continuous(breaks=seq(-4,4,.4)) +
 # will move apart (within each cluster the dots will stay together).
 ```
 ![](dotplot/dotplot-groupx-groupdodge.png)
+
+
+```R
+# Stacking groups, using dotdensity
+ggplot(dat2, aes(x=y, fill=x)) +
+  geom_dotplot(binwidth=.25, stackgroups=TRUE, binpositions="all")
+
+# Stacking groups, using histodot
+ggplot(dat2, aes(x=y, fill=x)) +
+  geom_dotplot(binwidth=.25, stackgroups=TRUE, method="histodot")
+
+# Stacking groups, using histodot, along y axis
+ggplot(dat2, aes(x=1, y=y, fill=x)) +
+  geom_dotplot(binaxis="y", binwidth=.25, stackgroups=TRUE, method="histodot")
+```
+![](dotplot/dotplot-stackgroups.png)
+![](dotplot/dotplot-stackgroups-histodot.png)
+![](dotplot/dotplot-y-stackgroups-histodot.png)
