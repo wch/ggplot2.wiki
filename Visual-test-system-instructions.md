@@ -11,7 +11,7 @@ System requirements:
 
 I don't know if this will work on Windows right now -- it's possible I've handled path names and done other things that work only on Unixlike systems. If you try this on Windows, please let me know what works and doesn't work.
 
-Also see the [Visual test system] overview page for further information.
+Also see the [[Visual test system]] overview page for further information.
 
 ### Get the code
 
