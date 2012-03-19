@@ -1,4 +1,4 @@
-# Overview
+# Visual test system overview
 
 When working on the internal components of a complicated system like ggplot2, it's easy to inadvertantly introduce bugs. Unit tests (with the **testthat** package) can help detect new bugs and prevent regressions, but in many cases it's practically impossible to write a unit test for a bug that involves graphical output.
 
