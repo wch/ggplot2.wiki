@@ -55,7 +55,7 @@ If the changes were not desired, then you can again modify your code and re-run 
 
 ## Test scripts
 
-The test scripts are easy to write. Here's a simple one that generates two test images:
+The test scripts are easy to write. Here's a simple one that generates two test images. It should be saved in `visual_test/aspect-ratio.r`. Note that the file name matches the name given to `vcontext()`.
 
 ```R
 vcontext("aspect-ratio")
