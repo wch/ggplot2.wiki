@@ -87,6 +87,13 @@ vdiffstat()
 
 # Generate webpages showing what changed
 vdiff_webpage()
+
+# You can specify the commit refs to compare. You can use a SHA1, branch name, or
+# any valid git commit reference. If you use "", that refers to the working tree.
+# This compares the images in the commit at the tip of branch 'vtest' to the working
+# tree (it happens to have the same result as the commands above).
+vdiffstat("vtest", "")
+vdiff_webpage("vtest", "")
 ```
 That generates the visual diff results, and puts web pages in `visual_test/diff/`. This directory is ignored by git via `.gitignore`.
 
