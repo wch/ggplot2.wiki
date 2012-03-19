@@ -1,4 +1,3 @@
-
 # Visual test system instructions
 
 This is a primer on how to download and the visual test code.
@@ -25,6 +24,8 @@ git checkout FETCH_HEAD
 git checkout -b vtest
 ```
 
+All the new test-related functions are in `R/visual-test.r`, and the test scripts are in `visual_test/`.
+
 
 ### Run visual tests
 
@@ -36,7 +37,8 @@ dev_mode()
 load_all(".")
 ```
 
-The test scripts are in `visual_test/`. Not all of them work right now - some throw errors, which the test system doesn't handle yet.
+
+Not all of the test scripts work right now - some throw errors, which the test system doesn't handle yet.
 
 ```R
 # Presently can't run all tests using vtest()
