@@ -1,8 +1,16 @@
 
-
 # Visual test system instructions
 
 This is a primer on how to download and the visual test code.
+
+System requirements:
+
+* ImageMagick, to do image comparisons
+* Ghostscript, to convert from PDF to PNG (ImageMagick's `convert` function apparently uses Ghostscript to do this conversion but I had weird color consistency problems with it).
+ * If you have ImageMagick installed, without a separate Ghostscript installation, you can use IM's `convert` utility by setting a flag in the `convert_pdf2png` function (this will be easier in the future).
+
+
+I don't know if this will work on Windows right now -- it's possible I've handled path names and done other things that work only on Unixlike systems.
 
 ### Get the code
 
