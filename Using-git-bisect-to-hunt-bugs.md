@@ -1,3 +1,6 @@
+Note: This is now out of date (as of March 2012), and needs to be updated for the `bisectr` package that I'm writing.
+
+
 Suppose you're running the latest version of ggplot2 and it's doing something wrong, but you know it worked with the previous release version, 0.8.9. To help find the commit that introduced the bug, you can use git bisect.
 
 Here's a rough explanation of how it works. In between version 0.8.9 and the current development version, there have been hundreds of commits, each making a small change to the source code of ggplot2. Bugs are (usually) traceable to a single commit: before that commit, it works, and after that commit, it doesn't. Knowing which commit introduced the bug helps to fix it, since it greatly reduces the search space -- if the commit changed 10 lines of code, you know that the bug has something to do with those 10 lines.
