@@ -89,6 +89,16 @@ vdiff_webpage()
 That generates the visual diff results, and puts web pages in `visual_test/diff/`. This directory is ignored by git via `.gitignore`.
 
 
+If you added or removed any tests and want to commit them:
+
+```R
+# Add test image
+git add visual_test/xxx/yyy.pdf
+
+# Remove test image
+git rm visual_test/xxx/yyy.pdf
+```
+
 ### Clean up
 
 At the end, you can clean up and delete the branch. You may have to separately delete the `visual_test` directory.
