@@ -15,6 +15,8 @@ Here are some example results from the visual test system:
 * A web page that shows [current test results](http://stdout.org/~winston/visual_test/html/aspect-ratio/).
 * A web page that shows [changed](http://stdout.org/~winston/visual_test/diff/diff/visual_test/aspect-ratio/) test images.
 
+***
+
 # Usage
 
 Here's how a typical session would work, assuming you already have some old test results added to your git repository.
@@ -22,8 +24,9 @@ Here's how a typical session would work, assuming you already have some old test
 First, you modify your code. Then run the visual tests to see if the code changes result in any changes to test images:
 
 ```R
+# Start in your ggplot2/ directory.
 # Run the set of visual tests. Each dot represents one test image.
-vtest()
+vtest(".")
 ## aspect-ratio..........
 ## dotplot..........................
 
