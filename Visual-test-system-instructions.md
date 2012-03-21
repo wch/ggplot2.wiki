@@ -31,12 +31,12 @@ All the new test-related functions are in `R/visual-test.r`, and the test script
 
 ### Run visual tests
 
-In the ggplot2 directory, start up R. At the moment, the test functions have to be run from the top level `ggplot2/` directory.
+In the ggplot2 directory, start up R. (You can also start in another directory, and later on specify the directory of the package.)
 
 ```R
 library(devtools)
 dev_mode()
-load_all(".")
+load_all('.')
 ```
 
 
@@ -45,12 +45,12 @@ Not all of the test scripts work right now - some throw errors, which the test s
 ```R
 # Presently can't run all tests using vtest()
 # These particular test sets work:
-vtest('aspect-ratio')
-vtest('dotplot')
+vtest('.', filter = 'aspect-ratio')
+vtest('.', 'dotplot')
 
 # Make webpages for all the completed tests.
 # It also prints a message with the path to the index.html file.
-vtest_webpage()
+vtest_webpage('.')
 ```
 
 That generates the test images, and puts web pages in `visual_test/html/`. This directory is ignored by git, using a `.gitignore` file.
@@ -73,8 +73,8 @@ After you make the changes, re-run the tests:
 ```R
 # ... edit code ...
 
-vtest('aspect-ratio')
-vtest('dotplot')
+vtest('.', 'aspect-ratio')
+vtest('.', 'dotplot')
 ```
 
 ### See what changed
@@ -83,10 +83,10 @@ Finally, the fun part, finding out what changed:
 
 ```R
 # Print out what changed
-vdiffstat()
+vdiffstat('.')
 
 # Generate webpages showing what changed
-vdiff_webpage()
+vdiff_webpage('.')
 
 # You can specify the commit refs to compare. You can use a SHA1, branch name, or
 # any valid git commit reference. If you use "", that refers to the working tree.
