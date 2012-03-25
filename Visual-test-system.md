@@ -1,4 +1,3 @@
-
 # Visual test system overview
 
 When working on the internal components of a complicated system like ggplot2, it's easy to inadvertantly introduce bugs. Unit tests (with the **testthat** package) can help detect new bugs and prevent regressions, but in many cases it's practically impossible to write a unit test for a bug that involves graphical output.
@@ -193,8 +192,15 @@ Some partial notes about possible ways to store and distribute test results:
 * The images and results could easily be put on the web. The system is designed so that it wouldn't require an intelligent web server for clients to be able to retrieve the database and test images. It all could be simply put on a static site (maybe http://ggplot.org/vtest ?). People could download the database and test images and use them for local testing, without even using git.
 * Automated testing should be simple to set up. One possibility is that whenever a new commit is added to hadley/master, a post-receive hook is triggered, which tells some server to pull the new commits, run tests, and add them to the database. These updates could be pushed to a central test result repo and/or uploaded to the static test website.
 
+## Retrospective tests
 
-## Why PDF files?
+The `vtest` system presently runs tests on `ggplot2` by reading the tests from `ggplot2/visual_test`. Since the visual test scripts are part of the repository, it's not possible to run them on old commits -- checking out an old commit would cause the test scripts to disappear.
+
+I think it would be simple to read the scripts from a different directory -- one outside of `ggplot2`, and this would make it possible to run retrospective tests. For example, you might come up with a test today that you'd like to run against an old version of `ggplot2`. But to do this, you'd probably want to use a new database -- the current format doesn't deal well with multiple sets of tests for a given commit.
+
+***
+
+# Why PDF files?
 
 I initially tried to use PNG files, but encountered problems with consistency. I found that there are many ways of outputting PNG files from R: using the `x11` device, the `quartz` device (on Mac only), with `cairoPNG()` from the Cairo library, and with `Cairo_png` from the cairoDevice library. The results are different between methods, and they're also inconsistent across platforms, especially with the fonts. There's a test script [here](https://gist.github.com/2096726) if you'd like to try it out.
 
