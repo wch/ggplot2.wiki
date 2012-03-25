@@ -1,19 +1,19 @@
+
 # Visual test system overview
 
 When working on the internal components of a complicated system like ggplot2, it's easy to inadvertantly introduce bugs. Unit tests (with the **testthat** package) can help detect new bugs and prevent regressions, but in many cases it's practically impossible to write a unit test for a bug that involves graphical output.
 
-I've written a visual testing system designed for the needs of **ggplot2**, but it could in principle be used for other graphical programs in R. Here's a rough sketch of how it works:
+I've written a package for visual testing designed for the needs of **ggplot2**, but it can be used for other graphical packages in R. Here's a rough sketch of how it works:
 
-* You write test scripts that will generate images.
-* It runs the test scripts, and saves the images to disk.
-* If they look good, you _commit_ the images to your git repository.
+* You write test scripts that will generate images. These are part of your package. For example, `ggplot2` would have tests in `ggplot2/visual_test/`.
+* `vtest` runs the test scripts, and saves the images to a *test store*, which is in a separate directory, e.g. `ggplot2-vtest/`.
 
-After some test results have been committed to the repository, they can be used as a a reference to automatically compare against in the future. In a typical use scenario, you make some changes to the code and then want to check if the changes altered the appearance of any visual tests. The goal of this visual test system is to make it easy to check for changes, and display them visually.
+After test results have been added to the test store, they can be used as a a reference to compare against in the future. In a typical use scenario, you make some changes to the code, and then want to check if the code changes altered the appearance of any visual tests. The goal of this visual test system is to make it easy to check for changes, and display them visually.
 
-Here are some example results from the visual test system:
+Here are some example results:
 
-* A web page that shows [current test results](http://stdout.org/~winston/visual_test/html/aspect-ratio/).
-* A web page that shows [changed](http://stdout.org/~winston/visual_test/diff/diff/visual_test/aspect-ratio/) test images.
+* A web page that shows [a set of test results](http://stdout.org/~winston/ggplot2-vtest/html/).
+* A web page that shows [changes](http://stdout.org/~winston/ggplot2-vtest/diff/) between test runs.
 
 ***
 
@@ -27,31 +27,39 @@ First, you modify your code. Then run the visual tests to see if the code change
 # Start in your ggplot2/ directory.
 # Run the set of visual tests. Each dot represents one test image.
 vtest(".")
-## aspect-ratio..........
-## dotplot..........................
+# Saving test results to directory ggplot2-vtest
+# aspect-ratio..........
+# dotplot..........................
 
+```
+At this point if your `ggplot2` working tree is clean, it may ask you if you want add the results to the test database. If your working tree is dirty, it won't allow you to add the results to the database. (More on this below.)
+
+After running the tests, you can quickly see if anything changed:
+
+```R
 # See what changed
 vdiffstat()
-## status                                                      filename
-##      M visual_test/aspect-ratio/0e0c9f946982f4e107d6896334e2d96b.pdf
-##      M visual_test/aspect-ratio/117166117a979112ea098a765fb6572e.pdf
-##      A      visual_test/dotplot/49685fcbc2b704a72257dc12535d0ac8.pdf
+# context                                 desc status    hash1    hash2 order1 order2
+# dotplot   dots stacked closer: stackratio=.8      C 973749df e8030c3e      3      3
+# dotplot RENAME-TEST larger dots: dotsize=1.4      D 9afd09cf     <NA>      4     NA
+# dotplot             larger dots: dotsize=1.4      A     <NA> 9afd09cf     NA      4
 ```
 
-This means that two of the test images have been Modified (the images have changed) and one new test image has been Added. An added image shows up when you write a new test. If the test output was unchanged from before, then vdiffstat() would show nothing.
+This means that in the dotplot tests, one of the test images has Changed, one test has been Deleted, and one test has been Added. A deleted test is when you remove a test from your test script, and an added test is when you write a new test. If the test output was unchanged from before, then vdiffstat() shows nothing.
 
 Now that you know that some files have changed, you can create a webpage to visualize the changes:
 
 ```R
 vdiff_webpage()
-## Writing visual_test/diff/diff/visual_test/aspect-ratio/index.html
-## Converting 12 PDF files to PNG, using method ghostscript
-## Comparing 2 pairs of images
-## Writing visual_test/diff/diff/visual_test/dotplot/index.html
-## Converting 26 PDF files to PNG, using method ghostscript
+# Writing ggplot2-vtest/diff/index.html
+# Writing ggplot2-vtest/diff/aspect-ratio.html
+# Converting 10 files to PNG, using method ghostscript
+# Writing ggplot2-vtest/diff/dotplot.html
+# Converting 25 files to PNG, using method ghostscript
+# Comparing 1 pairs of images
 ```
 
-For the images that changed, it generates **comparison** images which highlight the changed portions in red. Open the pages with a web browser to see what changed and what didn't. You can see an example of the output [here](http://stdout.org/~winston/visual_test/diff/diff/visual_test/aspect-ratio/).
+For the images that changed, it generates **comparison** images which highlight the changed portions in red. Open the pages with a web browser to see what changed and what didn't. You can see an example of the output [here](http://stdout.org/~winston/ggplot2-vtest/diff/).
 
 If the changes were not desired, then you can again modify your code and re-run the tests, until the changes go away.
 
@@ -88,8 +96,103 @@ Finally, you close the test script with `end_vcontext()`.
 * `vdiffstat()`: Reports what changed between a given commit (the default is HEAD, the previous commit) to another. It can also compare a commit to the (uncommitted) working tree.
 * `vdiff_webpage()`: Generates web pages that display the changes between one two commits. It can also compare a commit to the (uncommitted) working tree.
 
+***
 
 # Internals
+
+## Requirements
+
+The `vtest` system has certain expectations about the code base that it's used on. The code:
+
+* Must be an R package. (In the future, it may be possible to use this on code that's not a package)
+* The package must be stored in git. (In the future, other systems like svn may be possible)
+
+
+## Database format
+
+There is a small database that stores information about the test results. It consists of two tables: the **resultsets** table and the **commit** table. They are stored in `ggplot2-vtest/resultsets.csv` and `ggplot2-vtest/commits.csv`. There is an additional table, **last_resulttest**, that stores just the results from the last-run test.
+
+### resultsets table
+
+When `vtest()` runs a set of tests, it generates a data frame of test results, which  I'll call a *result set*. (The result set is saved the **last_resulttest table**.) The result set is MD5-hashed using `digest()`, resulting in the `resultset_hash`. This hash is used to efficiently store and identify the result set.
+
+The **resultsets table** consists of the following columns:
+
+* `resultset_hash`: MD5 hash of the result set.
+* `context`: The user-specified context, such as "aspect-ratio" or "dotplot"
+* `desc`: Description of the individual test
+* `type`: File type (only `"pdf"` supported right now)
+* `width`: Width (inches)
+* `height`: Height (inches)
+* `dpi`: Pixels per inch, `NA` for PDF. (It really should be `ppi`, but I use `dpi` to be consistent with other R functions)
+* `err`: Error state from running the test: `"ok"`, `"warn"`, or `"error"`
+* `hash`: A MD5 hash of the output file
+* `order`: The position of the test, within the context (1, 2, 3, ...)
+
+The image files are identified by a MD5 hash -- they are *named* to match the MD5 hash of their contents. This makes them easy to find and access for making comparisons.
+
+At the time of this writing, there are 87 visual tests. This means that each new result set adds 87 rows to the resultsets table. This could lead to a very large resultsets table over time, but fortunately the commit table makes for much more efficient storage.
+
+### commit table
+
+The vast majority of commits to the `ggplot2` repository should result in the same result set as the previous commit, and therefore `resultset_hash` should stay the same for most commits. The **commit table** makes use of this fact, and stores the following:
+
+* `commit`: The git commit of the `ggplot2` project
+* `resultset_hash`: Same as above
+
+With the tables structured this way, most commits will result in one more row added to the commit table.
+
+
+## Files
+
+This is how the files are stored. It automatically creates a directory at the same level as `ggplot2`, called `ggplot2-vtest`. For any package `xxx`, it will create a directory `xxx-vtest`.
+
+```text
++-ggplot2/
+| `-visual_test/
+|   |-aspect-ratio.r  # Test script
+|   `-dotplot.r
+|
+`-ggplot2-vtest/
+  |-resultsets.csv      # Table of each set of tests
+  |-commits.csv       # Table of commits -> test set
+  |-images/
+  | |-02d76d47ed0fa35cc327d1e29ef1db7a   # Test result images
+  | |-78bf1c3aaadcab140ceee08a72858cf6
+  | `-f660282385f5b6d390d26903f39651dc
+  |
+  |-lasttest.csv      # Table of last-run test
+  |-html/
+  | `-index.html      # Web page of test results
+  `-diff/
+    `-index.html      # Web page comparing test results
+```
+
+* Is this a good place for vtest? It could be moved inside `ggplot2/visual_test`. But people would have to be a little careful using `.gitignore` files.
+
+The images are stored in the `images/` directory. Each image is simply renamed to match the MD5 hash of its contents. This makes it very easy to avoid storing duplicates of the same image.
+
+These files/dirs are meant to be permanent stores of data:
+
+* `resultsets.csv`
+* `commits.csv`
+* `images/`
+
+These files/dirs are ephemeral, and can easily be re-generated:
+
+* `lasttest.csv`
+* `html/`
+* `diff/`
+
+
+## Distributed testing and storage
+
+Some partial notes about possible ways to store and distribute test results:
+
+* Test results could be distributed via a git repository. That is, `ggplot2-vtest` can itself be made a git repository and pushed to github. The test images are uncompressed PDFs, which store efficiently in git, and the data files are CSV, which also stores efficiently in git. People could also branch and push results back to a central repository.
+* The images and results could easily be put on the web. The system is designed so that it wouldn't require an intelligent web server for clients to be able to retrieve the database and test images. It all could be simply put on a static site (maybe http://ggplot.org/vtest ?). People could download the database and test images and use them for local testing, without even using git.
+* Automated testing should be simple to set up. One possibility is that whenever a new commit is added to hadley/master, a post-receive hook is triggered, which tells some server to pull the new commits, run tests, and add them to the database. These updates could be pushed to a central test result repo and/or uploaded to the static test website.
+
 
 ## Why PDF files?
 
@@ -116,4 +219,3 @@ To view the files, the test system can generate web pages that display the image
 It supports two conversion methods: `convert` from ImageMagick, and `gs` from GhostScript (this is the default). Both of these are external to R.
 
 To convert PDF to PNG, ImageMagick actually just uses Ghostscript. I had serious problems with color consistency across platforms using `convert`. On the other hand, `gs` gave consistent colors across platforms, and was also slightly ~(10%) faster.
-
