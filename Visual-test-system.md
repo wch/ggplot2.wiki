@@ -117,7 +117,7 @@ When `vtest()` runs a set of tests, it generates a data frame of test results, w
 
 The **resultsets table** consists of the following columns:
 
-* `resultset_hash`: MD5 hash of the result set.
+* `resultset_hash`: MD5 hash of the result set
 * `context`: The user-specified context, such as "aspect-ratio" or "dotplot"
 * `desc`: Description of the individual test
 * `type`: File type (only `"pdf"` supported right now)
@@ -125,10 +125,10 @@ The **resultsets table** consists of the following columns:
 * `height`: Height (inches)
 * `dpi`: Pixels per inch, `NA` for PDF. (It really should be `ppi`, but I use `dpi` to be consistent with other R functions)
 * `err`: Error state from running the test: `"ok"`, `"warn"`, or `"error"`
-* `hash`: A MD5 hash of the output file
+* `hash`: MD5 hash of the output file
 * `order`: The position of the test, within the context (1, 2, 3, ...)
 
-The image files are identified by a MD5 hash -- they are *named* to match the MD5 hash of their contents. This makes them easy to find and access for making comparisons.
+The image files are identified by a MD5 hash. This makes it easy to detect changes: if the hash stays the same from one test run to another, then this means the file stayed the same; if the hash changes, this means that the file changed. The files are also *named* to match the MD5 hash of their contents. This makes them easy to find and access for making comparisons, and also helps to avoid storing duplicates of the same file.
 
 At the time of this writing, there are 87 visual tests. This means that each new result set adds 87 rows to the resultsets table. This could lead to a very large resultsets table over time, but fortunately the commit table makes for much more efficient storage.
 
@@ -152,11 +152,11 @@ This is how the files are stored. It automatically creates a directory at the sa
 ```text
 +-ggplot2/
 | `-visual_test/
-|   |-aspect-ratio.r  # Test script
+|   |-aspect-ratio.r  # Test scripts
 |   `-dotplot.r
 |
 `-ggplot2-vtest/
-  |-resultsets.csv      # Table of each set of tests
+  |-resultsets.csv    # Table of each set of tests
   |-commits.csv       # Table of commits -> test set
   |-images/
   | |-02d76d47ed0fa35cc327d1e29ef1db7a   # Test result images
