@@ -141,6 +141,9 @@ The vast majority of commits to the `ggplot2` repository should result in the sa
 
 With the tables structured this way, most commits will result in one more row added to the commit table.
 
+### Database integrity
+
+There will be functions to test and repair database integrity: checking that hashes match, that there are no commits with missing resultsets, that each file hash corresponds to an actual file (and vice versa), and so on.
 
 ## Files
 
