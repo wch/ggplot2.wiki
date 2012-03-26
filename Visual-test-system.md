@@ -156,18 +156,32 @@ This is how the files are stored. It automatically creates a directory at the sa
 |   `-dotplot.r
 |
 `-ggplot2-vtest/
-  |-resultsets.csv    # Table of each set of tests
-  |-commits.csv       # Table of commits -> test set
+  |-resultsets.csv    # Table of result sets
+  |-commits.csv       # Table of commits -> result set
   |-images/
-  | |-02d76d47ed0fa35cc327d1e29ef1db7a   # Test result images
+  | |-02d76d47ed0fa35cc327d1e29ef1db7a       # Test result images
   | |-78bf1c3aaadcab140ceee08a72858cf6
   | `-f660282385f5b6d390d26903f39651dc
   |
-  |-lasttest.csv      # Table of last-run test
+  |-lasttest/
+  | |-resultset.csv                          # Table of last-run test
+  | |-02d76d47ed0fa35cc327d1e29ef1db7a       # Test result images from last test
+  | `-78bf1c3aaadcab140ceee08a72858cf6
+  |
+  |-pngcache/
+  | |-02d76d47ed0fa35cc327d1e29ef1db7a.png   # Cached png-converted images
+  | `-78bf1c3aaadcab140ceee08a72858cf6.png
+  |
   |-html/
-  | `-index.html      # Web page of test results
+  | -index.html                              # Web page of test results
+  | |-02d76d47ed0fa35cc327d1e29ef1db7a.png   # Test result images converted to png
+  | `-78bf1c3aaadcab140ceee08a72858cf6.png
   `-diff/
-    `-index.html      # Web page comparing test results
+    |-index.html                             # Web page comparing test results
+    |-02d76d47ed0fa35cc327d1e29ef1db7a.png   # Test result images converted to png
+    |-78bf1c3aaadcab140ceee08a72858cf6.png
+    `-78bf1c3aaadcab140ceee08a72858cf6-f660282385f5b6d390d26903f39651dc.png # Diff image
+
 ```
 
 * Is this a good place for vtest? It could be moved inside `ggplot2/visual_test`. But people would have to be a little careful using `.gitignore` files.
@@ -180,9 +194,10 @@ These files/dirs are meant to be permanent stores of data:
 * `commits.csv`
 * `images/`
 
-These files/dirs are ephemeral, and can easily be re-generated:
+These dirs are ephemeral, and can easily be re-generated:
 
-* `lasttest.csv`
+* `lasttest/`
+* `pngcache/`
 * `html/`
 * `diff/`
 
