@@ -1,7 +1,7 @@
 
 # Visual test system instructions
 
-This is a primer on how to download and the visual test code.
+This is a primer on how to install and run the visual test code.
 
 System requirements:
 
@@ -103,3 +103,63 @@ vdiff_webpage()
 Open index.html in a browser to view the differences. These pages highlight added, deleted, and changed images, unlike the pages from `vtest_webpage()`, which highlight test images that raised warnings and errors.
 
 In most cases, you will want to commit the changes to your code if there were no changes to the test results. If you are fixing a bug or adding/removing tests, then you will of course want there to be changes to the results.
+
+***
+
+# Using visual tests in code development
+
+One of the important uses of visual tests is to check that your code doesn't break things, before you commit it to the respository. This can be done in two ways: by visually inspecting the test images for your commit, and by comparing the test results to the those from a previous commit. The first method, visual inspection, is straightfoward. I'll discuss the second method, comparing results, here.
+
+Suppose that this is the structure of your commit tree:
+
+```
+ A---B---C---D---E---F master
+              \
+               G---H topic
+```
+
+If you are working on the master branch, and it is at commit F, then you can run the tests on F (and save the results), change your code, then run the tests again and check for changes. Typically, if there are no changes, then your code is good, and you can commit the changes. Instructions for this process are given above.
+
+Suppose you are working on the topic branch and you are at commit H. You want to see if the test results from H are different from the results at D. To do this, you can check out the code at D, run the tests and save them, then checkout the code at H and compare them to the results from D. The commands would look something like this:
+
+
+At the command shell, check out commit D:
+
+```sh
+git checkout D
+```
+
+Run the tests in a new R session:
+
+```R
+load_all('.')
+vtest()
+# Save the results to the database
+```
+
+Now check out commit H:
+
+```sh
+git checkout D
+```
+
+Run the tests again in a new R session
+
+```R
+load_all('.')
+vtest()
+# You can save the tests but it's not required
+```
+
+Now compare the results:
+
+```R
+# Print table of changes
+vdiffstat("D", "")
+
+# If you saved the test results for H, you can also run
+# vdiffstat("D", "H")
+
+# Generate diff web pages
+vdiff_webpage()
+```
