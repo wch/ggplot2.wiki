@@ -40,7 +40,7 @@ vtest()
 
 This will run all the visual tests. If your code is at `/somepath/ggplot2/`, then the results from vtest will be saved in `/somepath/ggplot2-vtest/`.
 
-Whenever you run `vtest()`, the results are automatically saved in the **lasttest** results table, which is separate from the main resultdatabase. If the working tree of your project is clean (you haven't modified files since the last git commit), then it will ask you if you want to add the results to the test database. There are two parts: the *commit* table and the *resultsets* table. For the purposes here, you should answer yes to both.
+Whenever you run `vtest()`, the results are automatically saved in the **lasttest** results table, which is a temporary data store, separate from the test result database. If the working tree of your project is clean (you haven't modified files since the last git commit), then it will ask you if you want to add the results to the test database. There are two parts: the *commit* table and the *resultsets* table. For the purposes here, you should answer yes to both.
 
 ## Visualize test results
 
