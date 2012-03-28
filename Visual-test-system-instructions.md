@@ -1,4 +1,3 @@
-
 # Visual test system instructions
 
 This is a primer on how to install and run the visual test code.
@@ -27,7 +26,7 @@ install_github('vtest', 'wch')
 
 ## Run visual tests
 
-In the ggplot2 directory, start up R. (You can also start in another directory, and later on specify the directory of the package.)
+In the ggplot2 directory, start up R. (You can also start in another directory, and later on specify the directory of the package with `load_all()`.)
 
 ```R
 library(devtools)
