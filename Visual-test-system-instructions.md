@@ -1,3 +1,4 @@
+
 # Visual test system instructions
 
 This is a primer on how to download and the visual test code.
@@ -15,21 +16,16 @@ Also see the [[Visual test system]] overview page for further information.
 
 ### Get the code
 
-First, grab the branch. From the command line:
+First, install the package:
 
-```sh
-# Download the branch and check it out
-git fetch https://github.com/wch/ggplot2 visual-test
-git checkout FETCH_HEAD
-
-# Create a new branch here called vtest
-git checkout -b vtest
+```R
+library(devtools)
+dev_mode()
+install_github('vtest', 'wch')
 ```
 
-All the new test-related functions are in `R/visual-test.r`, and the test scripts are in `visual_test/`.
 
-
-### Run visual tests
+## Run visual tests
 
 In the ggplot2 directory, start up R. (You can also start in another directory, and later on specify the directory of the package.)
 
@@ -37,83 +33,73 @@ In the ggplot2 directory, start up R. (You can also start in another directory, 
 library(devtools)
 dev_mode()
 load_all('.')
+library(vtest)
+
+# Run all the visual tests
+vtest()
 ```
 
+This will run all the visual tests. If your code is at `/somepath/ggplot2/`, then the results from vtest will be saved in `/somepath/ggplot2-vtest/`.
 
-Not all of the test scripts work right now - some throw errors, which the test system doesn't handle yet.
+Whenever you run `vtest()`, the results are automatically saved in `lasttest/resultset.csv`. If the working tree of your project is clean (you haven't modified files since the last git commit), then it will ask you if you want to add the results to the test database. There are two parts: the *commit* table and the *resultsets* table. For the purposes here, you should answer yes to both.
+
+## Visualize test results
+
+After you run the tests, you can generate web pages that illustrate the results, highlighting which tests had warnings, and which had errors.
 
 ```R
-# Presently can't run all tests using vtest()
-# These particular test sets work:
-vtest('.', filter = 'aspect-ratio')
-vtest('.', 'dotplot')
-
-# Make webpages for all the completed tests.
-# It also prints a message with the path to the index.html file.
-vtest_webpage('.')
+vtest_webpage()
+# Writing /some_path/ggplot2-vtest/html/index.html
+# ... [A bunch of other output] ...
 ```
 
-That generates the test images, and puts web pages in `visual_test/html/`. This directory is ignored by git, using a `.gitignore` file.
+Open the `index.html` page in a browser to see the results.
 
-### Commit test results
 
-At this point you can commit the test results to the git repo on this branch.
+## Make changes to your code
 
-```sh
-git add visual_test/aspect-ratio visual_test/dotplot
-git commit -m "Add visual test results"
-```
 
-### Make changes
-
-Now you can make changes that will result in different test images. You can modify the code for the visual tests. You can also add, remove, or rename them. Or if you're serious, you can edit "real" ggplot2 code. :)
+Now you can make changes that will result in different test images. You can modify the code for the visual tests. You can also add, remove, or rename tests. Or if you're serious, you can edit "real" code in your project.
 
 After you make the changes, re-run the tests:
 
 ```R
 # ... edit code ...
 
-vtest('.', 'aspect-ratio')
-vtest('.', 'dotplot')
+vtest()
 ```
 
-### See what changed
 
-Finally, the fun part, finding out what changed:
+## Compare test results to a set of results from another test run
+
+Each commit of your project has a set of tests in it, and the results of the tests for a given commit (the output images and any warnings/errors) is called a *resultset*. The resultset for each commit can be stored in the test database. The current (uncommitted) working tree of your project can also have a resultset, but this resultset can't be saved to the database.
+
+If you would like to compare the last *resultset* to another resultset, based on tests in another commit, you can use `vdiffstat()` to print out a table of test results, and `vdiff_webpage()` to generate web pages that show the differences.
+
+The command below will compare the resultset from the last commit (`HEAD`) to the resultset from the last-run test (which was not necessarily run on committed code). Any valid git refspecs can be used, such as the `HEAD^` used here, a branch name like `mybranch`, or a commit SHA hash like `04afe8`. An empty string, `""`, refers to the last resultset. 
+
+Here is what the output might look like (with shortened descriptions and hashes for readability):
 
 ```R
-# Print out what changed
-vdiffstat('.')
-
-# Generate webpages showing what changed
-vdiff_webpage('.')
-
-# You can specify the commit refs to compare. You can use a SHA1, branch name, or
-# any valid git commit reference. If you use "", that refers to the working tree.
-# This compares the images in the commit at the tip of branch 'vtest' to the working
-# tree (it happens to have the same result as the commands above).
-vdiffstat("vtest", "")
-vdiff_webpage("vtest", "")
+vdiffstat("HEAD^", "")
+#   context                      desc status  hash1  hash2 order1 order2
+#   dotplot           multiple groups      D ecce89   <NA>     15     NA
+#   dotplot stackgroups with 3 groups      A   <NA> 910c60     NA     26
+#   dotplot bin y, dodging, stackgrou      A   <NA> 3ab86b     NA     29
+# geom-path             lines, colour      C 06ae72 a1249e      3      3
 ```
-That generates the visual diff results, and puts web pages in `visual_test/diff/`. This directory is ignored by git via `.gitignore`.
+
+This means that one test was (D) deleted, two tests were (A) added, and the output image for one test (C) changed.
 
 
-If you added or removed any tests and want to commit them:
+This will generate webpages for viewing the differences:
 
 ```R
-# Add test image
-git add visual_test/xxx/yyy.pdf
-
-# Remove test image
-git rm visual_test/xxx/yyy.pdf
+vdiff_webpage()
+# Writing /some_path/ggplot2-vtest/diff/index.html
+# ... [A bunch of other output] ...
 ```
 
-### Clean up
+Open index.html in a browser to view the differences. These pages highlight added, deleted, and changed images, unlike the pages from `vtest_webpage()`, which highlight test images that raised warnings and errors.
 
-At the end, you can clean up and delete the branch. You may have to separately delete the `visual_test` directory.
-
-```#
-# All done: delete the test branch
-git checkout master
-git branch -D vtest
-```
+In most cases, you will want to commit the changes to your code if there were no changes to the test results. If you are fixing a bug or adding/removing tests, then you will of course want there to be changes to the results.
