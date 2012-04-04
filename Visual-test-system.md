@@ -113,8 +113,8 @@ This is how the files are stored. It automatically creates a directory at the sa
     |-dotplot.r 
     |
 `   `-vtest/
-      |-resultsets.csv    # Table of result sets
-      |-commits.csv       # Table of commits -> result set
+      |-resultsets.csv    # Table of resultsets
+      |-commits.csv       # Table of commits and resultset hashes
       |-images/
       | |-02d76d47ed0fa35cc327d1e29ef1db7a       # Test result images
       | |-78bf1c3aaadcab140ceee08a72858cf6
