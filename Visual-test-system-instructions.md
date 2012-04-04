@@ -1,3 +1,4 @@
+
 # Visual test system instructions
 
 This is a primer on how to install and run the visual test code.
@@ -26,34 +27,44 @@ install_github('vtest', 'wch')
 
 ## Run visual tests
 
-In the ggplot2 directory, start up R. (You can also start in another directory, and later on specify the directory of the package with `load_all()`.)
+In the ggplot2 directory, start up R.
 
 ```R
 library(devtools)
 dev_mode()
-load_all('.')
 library(vtest)
 
 # Run all the visual tests
-vtest()
+vtest(".")
+# If you started in ggplot2's parent directory, you could use vtest("ggplot2")
 ```
 
-This will run all the visual tests. If your code is at `/somepath/ggplot2/`, then the results from vtest will be saved in `/somepath/ggplot2-vtest/`.
+This will run all the visual test scripts in `ggplot2/visual_test/. The results from vtest will be saved in `ggplot2/visual_test/vtest/`.
 
-Whenever you run `vtest()`, the results are automatically saved in the **lasttest** results table, which is a temporary data store, separate from the test result database. If the working tree of your project is clean (you haven't modified files since the last git commit), then it will ask you if you want to add the results to the test database. There are two parts: the *commit* table and the *resultsets* table. For the purposes here, you should answer yes to both.
+Whenever you run `vtest()`, the results are automatically saved in the **lasttest** results table, which is a temporary data store, separate from the test result database. If the working tree of your project is clean (you haven't modified files since the last git commit), then it will ask you if you want to add the results to the test database.
 
 ## Visualize test results
 
 After you run the tests, you can generate web pages that illustrate the results, highlighting which tests had warnings, and which had errors.
 
 ```R
-vtest_webpage()
+vtest_webpage(pkg=".")
 # Writing /some_path/ggplot2-vtest/html/index.html
 # ... [A bunch of other output] ...
+# Open webpage in browser? (y/n)
 ```
 
-Open the `index.html` page in a browser to see the results.
+Answer `y` to open the result page in a browser.
 
+
+By default, `vtest_webpage()` generates pages for the *lasttest* results.
+You can generate web pages for any given commit (for which there are test results) by specifying `ref`. Any valid git commit ref can be used:
+
+```R
+vtest_webpage(ref = "HEAD^")
+vtest_webpage(ref = "master")
+vtest_webpage(ref = "9c6542")
+```
 
 ## Make changes to your code
 
@@ -65,17 +76,44 @@ After you make the changes, re-run the tests:
 ```R
 # ... edit code ...
 
-vtest()
+vtest(".")
 ```
 
 
 ## Compare test results to a set of results from another test run
 
-Each commit of your project has a set of tests in it, and the results of the tests for a given commit (the output images and any warnings/errors) is called a *resultset*. The resultset for each commit can be stored in the test database. The current (uncommitted) working tree of your project can also have a resultset, but this resultset can't be saved to the database.
+Each commit of your project has a set of tests in it, and the results of the tests for a given commit (the output images and any warnings/errors) is called a *resultset*. The resultset for each commit can be stored in the test database. The current (uncommitted) working tree of your project can also have a resultset, but if the working tree is dirty (has been chnaged since the last commit), this resultset can't be saved to the database. Each resultset is identified with a MD5 *hash*; if two resultsets are the same, they will have the same hash, and if they are different at all, the will have different hashes.
 
-If you would like to compare the last *resultset* to another resultset, based on tests in another commit, you can use `vdiffstat()` to print out a table of test results, and `vdiff_webpage()` to generate web pages that show the differences.
+If you would like to compare the *last* resultset to another resultset (based on tests in another commit), there are three functions that will be useful:
 
-The command below will compare the resultset from the last commit (`HEAD`) to the resultset from the last-run test (which was not necessarily run on committed code). Any valid git refspecs can be used, such as the `HEAD^` used here, a branch name like `mybranch`, or a commit SHA hash like `04afe8`. An empty string, `""`, refers to the last resultset. 
+* `recent_vtest()` returns a data frame of recent commits to your project, and, if the have test results stored in the database, their corresponding `resultset_hash`.
+* `vdiffstat()` returns a data frame of changes in test results between one commit and another.
+* `vdiff_webpage()` will generate web pages that show the differences between two commits.
+
+
+### recent_vtest()
+
+This is how to see which recent commits have test results that are in the database. A `NA` value for `resultset_hash` indicates that there are no results for that commit in the database. Two resultsets are identical if and only if their hashes match. (Actually, there is a possibility of hash collisions, but it's extremely improbable.)
+
+```R
+recent_vtest()
+#  commit                   resultset_hash
+#  d23fba 852d1d5b3ec94c73a733062903b324a8
+#  9fc863                             <NA>
+#  9c6542 852d1d5b3ec94c73a733062903b324a8
+#  bd2905                             <NA>
+#  aac84d                             <NA>
+#    ...
+```
+
+By default, `recent_vtest()` starts with the currently checked-out commit and lists the commits going backward from there, by calling `git log`. If there are branches in the project, the order of these commits might not be exactly what you expect; use a git visualization program or call `git log --graph --oneline --date=relative --all -20` to see the tree structure of the last 20 commits.
+
+It also assumes that the git repository is at `.`. See the help page for information on how to change this.
+
+### vdiffstat()
+
+
+The command below will compare the resultset from two commits ago (`HEAD^`) to the resultset from the last-run test (which was not necessarily run on committed code). Any valid git refspecs can be used, such as the `HEAD^` used here, a branch name like `mybranch`, or a commit SHA hash like `04afe8`. An empty string, `""`, refers to the last resultset. 
 
 Here is what the output might look like (with shortened descriptions and hashes for readability):
 
@@ -90,16 +128,21 @@ vdiffstat("HEAD^", "")
 
 This means that one test was (D) deleted, two tests were (A) added, and the output image for one test (C) changed.
 
+The default is to compare `HEAD` to the last tests, and it assumes that that the package is in `.`.
+
+
+### vdiff_webpage()
 
 This will generate webpages for viewing the differences:
 
 ```R
-vdiff_webpage()
+vdiff_webpage("HEAD^", "")
 # Writing /some_path/ggplot2-vtest/diff/index.html
 # ... [A bunch of other output] ...
+# Open webpage in browser? (y/n)
 ```
 
-Open index.html in a browser to view the differences. These pages highlight added, deleted, and changed images, unlike the pages from `vtest_webpage()`, which highlight test images that raised warnings and errors.
+Answer `y` to open the pages in a browser. They highlight added, deleted, and changed images. This differs from the `vtest_webpage()` pages, which instead of doing comparisons, shows test result images and highlights those that raised warnings and errors.
 
 In most cases, you will want to commit the changes to your code if there were no changes to the test results. If you are fixing a bug or adding/removing tests, then you will of course want there to be changes to the results.
 
@@ -131,8 +174,7 @@ git checkout D
 Run the tests in a new R session:
 
 ```R
-load_all('.')
-vtest()
+vtest('.')
 # Save the results to the database
 ```
 
@@ -145,8 +187,7 @@ git checkout D
 Run the tests again in a new R session
 
 ```R
-load_all('.')
-vtest()
+vtest('.')
 # You can save the tests but it's not required
 ```
 
