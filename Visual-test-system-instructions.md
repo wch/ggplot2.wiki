@@ -211,7 +211,7 @@ Instead of running tests on each commit yourself, you can download existing resu
 They should go into the `ggplot2/visual_test/vtest` directory, and they can be retrieved this way:
 
 ```sh
-cd ggplot/visual_test/
+cd ggplot2/visual_test/
 git clone https://github.com/wch/ggplot2-vtest vtest
 # Cloning into 'vtest'...
 ```
@@ -219,7 +219,7 @@ git clone https://github.com/wch/ggplot2-vtest vtest
 After that, you can retrieve new results by doing a `git pull`, provided that you do not modify your local database.
 
 ```sh
-cd ggplot/visual_test/vtest/
+cd ggplot2/visual_test/vtest/
 git pull
 ```
 
