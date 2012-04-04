@@ -1,4 +1,3 @@
-
 # Visual test system instructions
 
 This is a primer on how to install and run the visual test code.
@@ -203,3 +202,25 @@ vdiffstat("D", "")
 # Generate diff web pages
 vdiff_webpage()
 ```
+
+***
+
+# Downloading existing resultsets
+
+Instead of running tests on each commit yourself, you can download existing resultset data from a git repository.
+They should go into the `ggplot2/visual_test/vtest` directory, and they can be retrieved this way:
+
+```sh
+cd ggplot/visual_test/
+git clone https://github.com/wch/ggplot2-vtest vtest
+# Cloning into 'vtest'...
+```
+
+After that, you can retrieve new results by doing a `git pull`, provided that you do not modify your local database.
+
+```sh
+cd ggplot/visual_test/vtest/
+git pull
+```
+
+We hope to set up automated testing soon, so that this repo will always be up-to-date with the latest `hadley/master` version of ggplot2 on Github.
