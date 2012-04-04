@@ -4,8 +4,8 @@ When working on the internal components of a complicated system like ggplot2, it
 
 I've written a package for visual testing designed for the needs of **ggplot2**, but it can be used for other graphical packages in R. Here's a rough sketch of how it works:
 
-* You write test scripts that will generate images. These are part of your package. For example, `ggplot2` would have tests in `ggplot2/visual_test/`.
-* `vtest` runs the test scripts, and saves the images to a *test store*, which is in a separate directory, e.g. `ggplot2-vtest/`.
+* You write test scripts that will generate images. These are part of your package. For example, `ggplot2` has tests in `ggplot2/visual_test/`.
+* `vtest` runs the test scripts, and saves the images to a *test store*, which is in a subdirectory, e.g. `ggplot2/visual_test/vtest/`.
 
 After test results have been added to the test store, they can be used as a a reference to compare against in the future. In a typical use scenario, you make some changes to the code, and then want to check if the code changes altered the appearance of any visual tests. The goal of this visual test system is to make it easy to check for changes, and display them visually.
 
@@ -66,7 +66,7 @@ The `vtest` system has certain expectations about the code base that it's used o
 
 ## Database format
 
-There is a small database that stores information about the test results. It consists of two tables: the **resultsets** table and the **commit** table. They are stored in `ggplot2-vtest/resultsets.csv` and `ggplot2-vtest/commits.csv`. There is an additional table, **last_resulttest**, that stores just the results from the last-run test.
+There is a small database that stores information about the test results. It consists of two tables: the **resultsets** table and the **commit** table. They are stored in `visual_test/vtest/resultsets.csv` and `visaul_test/vtest/commits.csv`. There is an additional table, **last_resulttest**, that stores just the results from the last-run test.
 
 ### resultsets table
 
