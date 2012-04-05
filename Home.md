@@ -1,9 +1,8 @@
 
-
 ## Visual testing
 
-* [[Visual test system]]: A write up of a visual test system for ggplot2 (in progress)
-* [[Visual test system instructions]]: How to try out the visual test system
+* [[Visual test system]]: An overview of the visual test system for ggplot2
+* [[Visual test system instructions]]: How to use the visual test system with ggplot2
 
 ## Miscellaneous ggplot2 development
 
