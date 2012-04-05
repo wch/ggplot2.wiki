@@ -26,6 +26,7 @@ Here are some example results:
 * `recent_vtest()`: Reports recent commits and their associated resultsets, if they have been stored in the database.
 * `vdiffstat()`: Reports what changed between a given commit (the default is HEAD, the previous commit) to another. It can also compare a commit to the (uncommitted) working tree.
 * `vdiff_webpage()`: Generates web pages that display the changes between one two commits. It can also compare a commit to the (uncommitted) working tree.
+* `check_vtest_db()`: Checks the integrity of the results database.
 
 
 # Test scripts
