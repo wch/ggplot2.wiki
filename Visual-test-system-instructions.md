@@ -224,3 +224,22 @@ git pull
 ```
 
 We hope to set up automated testing soon, so that this repo will always be up-to-date with the latest `hadley/master` version of ggplot2 on Github.
+
+
+***
+
+# Database maintenance
+
+The integrity of the database and the associated image files can be checked with `check_vtest_db()`.
+
+```R
+check_vtest_db()
+# Checking that commits don't have multiple entries in commit table... OK (3 unique commits).
+# Checking that resultset hashes are correct... OK (1 resultset hashes checked).
+# Checking that all resultset hashes in commit table are also in resultset table... OK (1 resultset hashes checked).
+# Checking that all resultset hashes in resultset table are also in commit table... OK (1 resultset hashes checked).
+# Checking that all commits in commits table are also in git history... OK (3 commits checked).
+# Checking that all result image hashes referenced in resultsets table have files in images/... OK (110 image hashes checked).
+# Checking that all files in images/ have matching image hash entries in resultsets table... OK (110 files).
+# Checking that all images have correct hashes... OK (110 images checked).
+```
