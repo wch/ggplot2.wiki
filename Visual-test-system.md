@@ -11,8 +11,8 @@ After test results have been added to the test store, they can be used as a a re
 
 Here are some example results:
 
-* A web page that shows [a set of test results](http://stdout.org/~winston/ggplot2-vtest/html/).
-* A web page that shows [changes](http://stdout.org/~winston/ggplot2-vtest/diff/) between test runs.
+* A web page that shows [a set of test results](http://stdout.org/~winston/vtest/html/).
+* A web page that shows [changes](http://stdout.org/~winston/vtest/diff/) between test runs.
 
 
 # Visual test functions
