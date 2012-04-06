@@ -223,8 +223,7 @@ cd ggplot2/visual_test/vtest/
 git pull
 ```
 
-We hope to set up automated testing soon, so that this repo will always be up-to-date with the latest `hadley/master` version of ggplot2 on Github.
-
+If you run tests locally, you can also push the changes and submit a pull request. (To submit pull requests, you'll first have to *fork* the repo on github, then clone it to your local machine.)
 
 ***
 
