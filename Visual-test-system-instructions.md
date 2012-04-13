@@ -28,7 +28,6 @@ install_github('vtest', 'wch')
 In the ggplot2 directory, start up R.
 
 ```R
-library(devtools)
 library(vtest)
 
 # Run all the visual tests
