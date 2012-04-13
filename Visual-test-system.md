@@ -113,7 +113,7 @@ This is how the files are stored. It automatically creates a directory at the sa
     |-aspect-ratio.r  # Test scripts
     |-dotplot.r 
     |
-`   `-vtest/
+    `-vtest/
       |-resultsets.csv    # Table of resultsets
       |-commits.csv       # Table of commits and resultset hashes
       |-images/
