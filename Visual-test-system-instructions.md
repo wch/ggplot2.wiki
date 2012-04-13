@@ -19,7 +19,6 @@ First, install the package:
 
 ```R
 library(devtools)
-dev_mode()
 install_github('vtest', 'wch')
 ```
 
@@ -30,7 +29,6 @@ In the ggplot2 directory, start up R.
 
 ```R
 library(devtools)
-dev_mode()
 library(vtest)
 
 # Run all the visual tests
