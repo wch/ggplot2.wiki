@@ -220,7 +220,9 @@ cd ggplot2/visual_test/vtest/
 git pull
 ```
 
-If you run tests locally, you can also push the changes and submit a pull request. (To submit pull requests, you'll first have to *fork* the repo on github, then clone it to your local machine.) If you do this, please only save tests on the master branch -- don't save tests on side branches.
+If you run tests locally, you can also push the changes and submit a pull request. (To submit pull requests, you'll first have to *fork* the repo on github, then clone it to your local machine.) If you do this, please only push tests on the master branch -- don't push tests on side branches. 
+
+If you want to save tests on a side branch while developing, you can do that, and as long as you don't run `git commit` on the saved results, you can later discard the results from the branch by running `git reset --hard` on the vtest repo.
 
 ***
 
