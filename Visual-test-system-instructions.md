@@ -177,7 +177,7 @@ vtest('.')
 Now check out commit H:
 
 ```sh
-git checkout D
+git checkout H
 ```
 
 Run the tests again in a new R session
