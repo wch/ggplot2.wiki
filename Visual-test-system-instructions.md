@@ -94,6 +94,7 @@ This is how to see which recent commits have test results that are in the databa
 ```R
 recent_vtest()
 #  commit                   resultset_hash
+#  3ee536                             <NA>
 #  d23fba 852d1d5b3ec94c73a733062903b324a8
 #  9fc863                             <NA>
 #  9c6542 852d1d5b3ec94c73a733062903b324a8
@@ -102,19 +103,26 @@ recent_vtest()
 #    ...
 ```
 
-By default, `recent_vtest()` starts with the currently checked-out commit and lists the commits going backward from there, by calling `git log`. If there are branches in the project, the order of these commits might not be exactly what you expect; use a git visualization program or call `git log --graph --oneline --date=relative --all -20` to see the tree structure of the last 20 commits.
+By default, `recent_vtest()` starts with the currently checked-out commit and lists the commits going backward from there.
+It shows only those commits on the current branch (and not merged-in branches); to change this, use `main_branch=FALSE`.
+For example, if you are currently on the master branch, it won't show any commits on branches that were merged in; however, it will show the merge commits.
 
 It also assumes that the git repository is at `.`. See the help page for information on how to change this.
 
+
 ### vdiffstat()
 
+The command below will compare the most recent saved resultset to the resultset from the last-run test (which was not necessarily run on committed code).
+In the example here, the most recent saved resultset is `d23fba`, which is also `HEAD^`.
+Any valid git refspecs can be used, such as the `HEAD^` used here, a branch name like `mybranch`, or a commit SHA hash like `04afe8`. Additionally, there are two special ref strings:
 
-The command below will compare the resultset from two commits ago (`HEAD^`) to the resultset from the last-run test (which was not necessarily run on committed code). Any valid git refspecs can be used, such as the `HEAD^` used here, a branch name like `mybranch`, or a commit SHA hash like `04afe8`. An empty string, `""`, refers to the last resultset. 
+* `"recent"` refers to the most-recent saved resultset.
+* An empty string, `""`, refers to the last-run resultset. 
 
 Here is what the output might look like (with shortened descriptions and hashes for readability):
 
 ```R
-vdiffstat("HEAD^", "")
+vdiffstat("recent", "")
 #   context                      desc status  hash1  hash2 order1 order2
 #   dotplot           multiple groups      D ecce89   <NA>     15     NA
 #   dotplot stackgroups with 3 groups      A   <NA> 910c60     NA     26
@@ -132,7 +140,7 @@ The default is to compare `HEAD` to the last tests, and it assumes that that the
 This will generate webpages for viewing the differences:
 
 ```R
-vdiff_webpage("HEAD^", "")
+vdiff_webpage("recent", "")
 # Writing /some_path/ggplot2-vtest/diff/index.html
 # ... [A bunch of other output] ...
 # Open webpage in browser? (y/n)
