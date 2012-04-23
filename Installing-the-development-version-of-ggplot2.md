@@ -1,4 +1,6 @@
-To install the development version of ggplot2 from GitHub, without interfering with your regular installation of ggplot2:
+## Installing the development version alongside your regular installation of ggplot2
+
+To install the development version of ggplot2 from GitHub without interfering with your regular installation of ggplot2:
 
 ```R
 install.packages("devtools")
@@ -18,7 +20,7 @@ library(ggplot2)
 To use your regular ggplot2 installation, just restart R.
 
 
-***
+## Replacing your regular installation of ggplot2 with the development version
 
 
 If you want to *replace* your regular installation of ggplot2 with the development version:
