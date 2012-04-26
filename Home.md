@@ -5,7 +5,7 @@
 
 ## Miscellaneous ggplot2 development
 
-* [[Installing the development version of ggplot2]]: How to use new features before they've been pulled into the master repository.
+* [[Installing the development version of ggplot2]]
 * [[Using git bisect to hunt bugs]]
 * [[R on Ubuntu]]: How to install the latest version of R on Ubuntu Linux.
 
