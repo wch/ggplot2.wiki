@@ -63,9 +63,12 @@ ggplot(dat, aes(x=x, y=y)) + geom_violin() +
 
 ```R
 # Dodging with boxplot overlay
-ggplot(dat, aes(x="foo", fill=x, y=y)) + geom_violin() +
-  geom_boxplot(width=.1, outlier.size=0, fill="grey50", position=position_dodge(.9)) +
-  stat_summary(fun.y=median, geom="point", fill="white", shape=21, size=4, position=position_dodge(.9))
+# mapping group=x is necessary for dodging to work for boxplots and points
+pd <- position_dodge(0.9)
+ggplot(dat, aes(x="foo", group=x, y=y)) +
+  geom_violin(aes(fill=x), position=pd) +
+  geom_boxplot(width=.1, outlier.size=0, fill="grey50", position=pd) +
+  stat_summary(fun.y=median, geom="point", fill="white", shape=21, size=4, position=pd)
 ```
 ![](violin/violin-dodge-boxplot.png)
 
