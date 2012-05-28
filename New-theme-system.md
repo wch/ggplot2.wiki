@@ -42,7 +42,7 @@ Examples include `text` and the `axis.title`.
 All of the elements with text inherit from `text`, directly or indirectly.
 Here is a graph of the inheritance structure, generated with igraph:
 
-![Element inheritance graph](element_graph.png)
+![Element inheritance graph](New-theme-system/element_graph.png)
 
 Multiple inheritance is also supported by this system but it's not actually used for any existing elements.
 
