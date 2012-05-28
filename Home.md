@@ -5,8 +5,8 @@
 
 ## Miscellaneous ggplot2 development
 
+* [[New theme system]]
 * [[Installing the development version of ggplot2]]
-* [[Using git bisect to hunt bugs]]
 * [[R on Ubuntu]]: How to install the latest version of R on Ubuntu Linux.
 
 ## ggplot2 geoms
