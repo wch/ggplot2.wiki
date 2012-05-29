@@ -42,6 +42,24 @@ Here is a graph of the inheritance structure, generated with igraph:
 Multiple inheritance is also supported by this system but it's not actually used for any existing elements.
 
 
+The function `calc_element` will the calculate the properties of an element (with inheritance) and return an element object:
+
+```R
+ggplot2:::calc_element("axis.ticks.y", theme_grey())
+# $colour
+# [1] "grey50"
+#
+# $size
+# [1] 0.5
+#
+# $linetype
+# [1] 1
+#
+# attr(,"class")
+# [1] "element"      "element_line"
+```
+
+
 ## Theme objects are simple nested lists
 
 Theme objects are now simple nested lists.
