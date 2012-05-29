@@ -11,6 +11,8 @@ These new names are less confusing than the old ones -- these are theme *element
 
 The `theme_xx` functions still work, but they now print deprecation messages.
 
+Previously, `theme_line()` and `theme_segment()` were distinct. Now, there is only `element_line()` -- the segment version was no longer necessary and was removed.
+
 
 ## Inheritance
 
@@ -102,6 +104,8 @@ It's now possible to independently control the x and y components of following:
 
 * `panel.grid.major.x` and `.y`
 * `panel.grid.minor.x` and `.y`
+* `axis.ticks.x` and `.y`
+* `axis.line.x` and `.y`
 
 For example, `panel.grid.major.x` inherits from `panel.grid.major`, and so if the .x version is not specified, it simply inherits all properties from `panel.grid.major`.
 
