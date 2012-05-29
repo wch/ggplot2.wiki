@@ -4,22 +4,12 @@ This is a description of the changes for the new ggplot2 theming system, to be i
 It shouldn't break any code from the previous versions of ggplot2, but it adds some new features, and makes some things easier.
 
 
-## Renamed `theme_xx` functions
+## Renamed and changed `theme_xx` functions
 
 The functions `theme_text`, `theme_rect`, `theme_line`, and `theme_segment` have been renamed to `element_xx`.
 These new names are less confusing than the old ones -- these are theme *elements* as opposed to *themes*, like `theme_grey()`.
 
 The `theme_xx` functions still work, but they now print deprecation messages.
-
-
-## Theme objects are simple nested lists
-
-Theme objects are now simple nested lists.
-Previously, a theme (such as the one returned by `theme_grey()`) was a list of mostly functions, which return grobs.
-Functions like `theme_rect()` would return functions which returned grobs.
-
-Now a theme is a list of lists.
-`element_rect()` returns a list (of class `element_rect`), instead of a function that returns a grob.
 
 
 ## Inheritance
@@ -39,12 +29,28 @@ Then `axis.title.x` will inherit all the other properties (family, face, colour,
 Some elements are never used directly, but are *only* used for inheritance.
 Examples include `text` and the `axis.title`.
 
-All of the elements with text inherit from `text`, directly or indirectly.
+All of the elements with text inherit from `text`, directly or indirectly. Similarly, all elements that have rectangle grobs inherit from `rect`.
+
+The inheritance is defined by a data structure `.element_tree`, which you can see at the bottom of [theme-elements.r](https://github.com/wch/ggplot2/blob/newtheme/R/theme-elements.r).
+
 Here is a graph of the inheritance structure, generated with igraph:
 
 ![Element inheritance graph](New-theme-system/element_graph.png)
 
 Multiple inheritance is also supported by this system but it's not actually used for any existing elements.
+
+
+## Theme objects are simple nested lists
+
+Theme objects are now simple nested lists.
+Previously, a theme (such as the one returned by `theme_grey()`) was a list of mostly functions, which return grobs.
+Functions like `theme_rect()` would return functions which returned grobs.
+
+Now a theme is a list of lists.
+`element_rect()` returns a list (of class `element_rect`), instead of a function that returns a grob.
+
+You can see how themes are specified in [theme-defaults.r](https://github.com/wch/ggplot2/blob/newtheme/R/theme-defaults.r).
+Presently, `theme_grey` is the default theme, and `theme_bw` is simply a modification of it.
 
 
 ## Relative sizing
@@ -73,10 +79,10 @@ mytheme$text <- element_text(family="Times", face="plain", colour="red",
 ```
 
 This is actually how `theme_bw()` is [now defined](https://github.com/wch/ggplot2/blob/newtheme/R/theme-defaults.r).
-Notice that, for a top-level element like `text`, it's necessary to specify all the properties.
+Notice that, for a top-level element like `text`, it's necessary to specify all the properties like `family`, `face`, `colour`, and so on; if these properties aren't specified, they default to NULL.
 
 
-Another way to modify a theme is to change the nested list items directly, but I'm not sure this is a good way to do it in the long term.
+Another way to modify a theme is to change the nested list items directly. I'm not sure this is a good way to do it in the long term, though.
 For example, this would have the same effect as above:
 
 ```R
@@ -87,22 +93,19 @@ mytheme$text$colour <-"red"
 mytheme$text$size   <- 16
 ```
 
-I would like to have a better system for modifying parts of an element, but it's not obvious to me at this point how to do that.
+It seems to me that there should be a better way of modifying individual properties of an element, but it's not obvious to me at this point how to do that.
 
 
-## Independent control over x and y elements
+## Independent control over some x and y elements
 
 It's now possible to independently control the x and y components of following:
 
 * `panel.grid.major.x` and `.y`
 * `panel.grid.minor.x` and `.y`
-* `axis.ticks.x` and `.y`
-* `axis.ticks.length.x` and `.y`
 
-You don't have to set the x and y versions independently.
-For example, `panel.grid.major.x` inherits from `panel.grid.major`, and so if you the .x version is not specified, it simply inherits all properties from `panel.grid.major`.
+For example, `panel.grid.major.x` inherits from `panel.grid.major`, and so if the .x version is not specified, it simply inherits all properties from `panel.grid.major`.
 
-Now it is possible to disable just horizontal or just vertical grid lines.
+It is now possible to disable just horizontal or just vertical grid lines without any ugly hacks.
 For example:
 
 ```R
@@ -143,6 +146,6 @@ V(g)$label <- V(g)$name
 png('element_graph.png', width=700, height=600)
 set.seed(323)
 par(mar=c(0,0,0,0)) # Remove unnecessary margins
-plot(g, layout=layout.fruchterman.reingold, vertex.size=4, vertex.label.dist=.4)
+plot(g, layout=layout.fruchterman.reingold, vertex.size=4, vertex.label.dist=.25)
 dev.off()
 ```
