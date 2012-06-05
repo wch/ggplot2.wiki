@@ -149,10 +149,10 @@ build_element_graph <- function(tree) {
   require(igraph)
 
   inheritdf <- function(name, item) {
-    if (length(item$inherits) != 0)
-      data.frame(child = name, parent = item$inherits)
-    else
+    if (length(item$inherits) == 0)
       data.frame()
+    else
+      data.frame(child = name, parent = item$inherits)
   }
 
   edges <- rbind.fill(mapply(inheritdf, names(tree), tree))
@@ -166,7 +166,7 @@ g <- build_element_graph(.element_tree)
 V(g)$label <- V(g)$name
 
 png('element_graph.png', width=700, height=600)
-set.seed(323)
+set.seed(324)
 par(mar=c(0,0,0,0)) # Remove unnecessary margins
 plot(g, layout=layout.fruchterman.reingold, vertex.size=4, vertex.label.dist=.25)
 dev.off()
