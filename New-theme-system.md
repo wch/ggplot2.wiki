@@ -119,7 +119,8 @@ Presently, `theme_grey` is the default theme, and `theme_bw` is simply a modific
 ## Relative sizing
 
 Relative sizing is specified with `rel()`.
-For example, `axis.text` inherits from `text`, and this would make `axis.text` have a font size that is half the size of `text`.
+For example, `axis.text` inherits from `text`.
+This would make `axis.text` have a font size that is half the size of `text`:
 
 ```
 theme(axis.text = element_text(size=rel(0.5)))
@@ -139,6 +140,10 @@ mytheme <- theme_grey() +
 
 For creating themes, you may want to use the `%+replace%` operator.
 The difference between `+` and `%+replace%` is that the former will only update _properties_ of elements, whereas the latter will replace the element entirely.
+The `+` operator *cannot* be used to set an element property to NULL (which means that it should inherit the property from its parent).
+In cases where the property must be set to NULL, the `%+replace%` operator must be used.
+
+The `+` operator will be used in most cases; the `%+replace%` operator be used mostly for creating new themes.
 
 For example:
 
@@ -207,6 +212,69 @@ mytheme$axis.text['colour'] <- list(NULL)
 # Same effect as
 mytheme <- mytheme %+replace% theme(axis.text = element_text(size=rel(0.8)))
 ```
+
+## Complete and incomplete theme objects
+
+There are complete theme objects, and incomplete theme objects.
+Complete theme objects include `theme_grey()` and `theme_bw()`.
+Incomplete objects include things like `theme(text = element_text(colour='red'))`.
+
+Complete themes and an incomplete themes have slightly different behavior when they're added to a ggplot object.
+When adding an incomplete theme object to a ggplot object, it is in effect added to the current default theme, so any NULL element properties in the theme object are ignored and don't affect the plot's appearance.
+
+```R
+# Set the default theme
+theme_set(theme_grey())
+
+t <- theme(axis.text = element_text(size=14, colour=NULL))
+
+# theme_grey has axis.text$colour="grey50"
+# Adding t does not reset the colour to NULL (which would result in black text)
+qplot(1:3, 1:3) + t
+```
+
+This behavior can be problematic when you want to _replace_ the default theme entirely.
+For example, suppose the default is `theme_grey()` and you want to add `theme_bw()` to it.
+There are some element properties that are non-NULL in the former, but NULL in the latter.
+The result is when you do something like `qplot(1:3, 1:3) + theme_bw()`, those properties don't get reset to NULL -- they simply carry over from the default theme.
+
+To deal with this issue, `theme_bw()` is marked as a _complete_ theme, which has different behavior.
+When a _complete_ theme is added to a plot, it completely overrides the current default theme.
+
+This is implemented with an attribute `"complete"`, which is TRUE for complete themes and FALSE for incomplete themes. For example:
+
+```R
+attr(theme_grey(), "complete")
+# [1] TRUE
+
+attr(theme(text=element_text(colour='red')), "complete")
+# [1] FALSE
+
+
+# When adding a complete theme with an incomplete them, the result is complete
+attr(theme_grey() + theme(text=element_text(colour='red')), "complete")
+# [1] TRUE
+attr(theme(text=element_text(colour='red'))+ theme_grey(), "complete")
+# [1] TRUE
+
+
+# When adding two incomplete themes, the result is incomplete
+attr(theme(text=element_text(colour='red')) +
+     theme(axis.text=element_text(colour='blue')), "complete")
+# [1] FALSE
+```
+
+
+To create new themes, you can simply add to `theme_grey()`, and the result will be a complete theme (this is how `theme_bw()` is defined).
+Alternatively, you can start fresh, specifying all the theme elements, and use `complete=TRUE` (this is how `theme_grey()` is defined).
+
+```R
+mytheme <- theme(
+  text = element_text( ... ),
+  ... <more elements>,
+  complete = TRUE)
+```
+
 
 
 ## Independent control over some x and y elements
