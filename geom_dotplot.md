@@ -144,7 +144,7 @@ dp2 + geom_dotplot(binwidth=.25, binaxis="y", stackdir="centerwhole")
 ```R
 # Groups on x axis with violins (also smaller bin size)
 dp2 + geom_violin() + 
-  geom_dotplot(binwidth=.15, position="dodge", binaxis="y", stackdir="center")
+  geom_dotplot(binwidth=.15, binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupx-violin.png)
 
@@ -153,7 +153,7 @@ dp2 + geom_violin() +
 # With boxplots and violins
 dp2 + geom_violin() + 
   geom_boxplot(width=.2, outlier.colour=NA) +
-  geom_dotplot(alpha=.3, binwidth=.15, position="dodge", binaxis="y", stackdir="center")
+  geom_dotplot(alpha=.3, binwidth=.15, binaxis="y", stackdir="center")
 ```
 ![](dotplot/dotplot-y-groupx-violin-boxplot.png)
 
@@ -163,7 +163,7 @@ dp2 + geom_violin() +
 # This uses a little hack to move the dots above the boxplots
 dp2 + geom_boxplot(width=.4) +
   geom_dotplot(aes(x=as.numeric(x)+.2, group=x),
-               binwidth=0.15, position="dodge", binaxis="y", stackdir="up") +
+               binwidth=0.15, binaxis="y", stackdir="up") +
   coord_flip()
 ```
 ![](dotplot/dotplot-above-boxplot.png)
