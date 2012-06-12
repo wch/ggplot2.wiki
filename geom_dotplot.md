@@ -163,10 +163,23 @@ dp2 + geom_violin() +
 # This uses a little hack to move the dots above the boxplots
 dp2 + geom_boxplot(width=.4) +
   geom_dotplot(aes(x=as.numeric(x)+.2, group=x),
-               binwidth=.15, position="dodge", binaxis="y", stackdir="up") +
+               binwidth=0.15, position="dodge", binaxis="y", stackdir="up") +
   coord_flip()
 ```
 ![](dotplot/dotplot-above-boxplot.png)
+
+
+```R
+# Beside corresponding box plots
+# This uses a hack to move the dot clusters and  boxplots: convert their x-values
+# to continuous, then make the continuous axis look like it is discrete
+dp2 +
+  geom_boxplot(aes(x=as.numeric(x) - 0.2, group=x), width=0.4) +
+  geom_dotplot(aes(x=as.numeric(x) + 0.2, group=x),
+               binwidth=0.15, binaxis="y", stackdir="center") +
+  scale_x_continuous(breaks=1:nlevels(dat2$x), labels=levels(dat2$x))
+```
+![](dotplot/dotplot-beside-boxplot.png)
 
 
 ```R
