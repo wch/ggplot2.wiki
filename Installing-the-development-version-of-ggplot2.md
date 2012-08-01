@@ -6,6 +6,8 @@ To install the development version of ggplot2 from GitHub without interfering wi
 install.packages("devtools")
 library(devtools)
 dev_mode()
+install_github("scales")
+install_github("gtable")
 install_github("ggplot2")
 ```
 
