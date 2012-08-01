@@ -25,11 +25,13 @@ To use your regular ggplot2 installation, just restart R.
 ## Replacing your regular installation of ggplot2 with the development version
 
 
-If you want to *replace* your regular installation of ggplot2 with the development version:
+If you want to *replace* your regular installation of ggplot2 with the development version, don't run `dev_mode()`:
 
 ```R
 install.packages("devtools")
 library(devtools)
+install_github("scales")
+install_github("gtable")
 install_github("ggplot2")
 ```
 
