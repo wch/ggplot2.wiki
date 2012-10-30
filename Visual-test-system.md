@@ -162,6 +162,10 @@ These dirs are ephemeral, and can easily be re-generated:
 * `diff/`
 
 
+## Store results in a git repository
+
+The `vtest` directory can be stored in its own git repository.
+If you do this, then you can commit results and push them to a server for easy distribution.
 
 ## Retrospective tests
 
