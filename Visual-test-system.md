@@ -165,7 +165,7 @@ These dirs are ephemeral, and can easily be re-generated:
 ## Store results in a git repository
 
 The `vtest` directory can be stored in its own git repository.
-If you do this, then you can commit results and push them to a server for easy distribution.
+If you do this, then you can commit results and push them to a server for easy distribution (this is how vtest is used with ggplot2).
 
 ## Retrospective tests
 
