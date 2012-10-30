@@ -39,11 +39,15 @@ vcontext("aspect-ratio")
 dat <- data.frame(x=1:8, y=1:8, f=gl(2,4), expand.grid(f1=1:2, f2=1:2, rep=1:2))
 p <- ggplot(dat, aes(x, y)) + geom_point()
 
+# If you use save_vtest, it will use ggsave() to save the previous ggplot object
 p + opts(aspect.ratio=3)
 save_vtest("height is 3 times width")
 
-p + facet_wrap(~f) + opts(aspect.ratio=3)
-save_vtest("height is 3 times width, 2 wrap facets")
+# If you use save_vtest2, you can pass it an expression, which will be stored in the database.
+# You can use base or grid graphics in the expression.
+save_vtest2("height is 3 times width, 2 wrap facets", {
+  p + facet_wrap(~f) + opts(aspect.ratio=3)
+})
 
 end_vcontext()
 ```
