@@ -78,7 +78,7 @@ vtest(".")
 
 ## Compare test results to a set of results from another test run
 
-Each commit of your project has a set of tests in it, and the results of the tests for a given commit (the output images and any warnings/errors) is called a *resultset*. The resultset for each commit can be stored in the test database. The current (uncommitted) working tree of your project can also have a resultset, but if the working tree is dirty (has been chnaged since the last commit), this resultset can't be saved to the database. Each resultset is identified with a MD5 *hash*; if two resultsets are the same, they will have the same hash, and if they are different at all, the will have different hashes.
+Each commit of your project has a set of tests in it, and the results of the tests for a given commit (the output images and any warnings/errors) is called a *resultset*. The resultset for each commit can be stored in the test database. The current (uncommitted) working tree of your project can also have a resultset, but if the working tree is dirty (has been chnaged since the last commit), this resultset can't be saved to the database. Each resultset is identified with a MD5 *hash*; if two resultsets are the same, they will have the same hash, and if they are different at all, they will have different hashes.
 
 If you would like to compare the *last* resultset to another resultset (based on tests in another commit), there are three functions that will be useful:
 
